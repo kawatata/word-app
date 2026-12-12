@@ -17,7 +17,7 @@
       <button class="tab" data-tab="practice">开始练习</button>
       <button class="tab" data-tab="settings">设置</button>
     </nav>
-    <!-- 新增：暗黑模式切换按钮 -->
+    <!-- 暗黑模式切换按钮 -->
     <button id="btn-theme-toggle" class="btn ghost icon-btn" title="切换深色/浅色模式" style="border-radius: 50%; width: 40px; height: 40px; padding: 0; font-size: 1.2rem;">
       🌙
     </button>
@@ -28,25 +28,9 @@
 
   <div id="toast" class="toast" hidden></div>
 
-  <div id="fs-banner" class="fs-banner" hidden>
-    🔗 检测到上次连接的词库文件夹，浏览器需要重新授权才能自动读取：
-    <button id="btn-fs-reconnect" class="btn small primary">点击连接</button>
-  </div>
-
   <!-- ============ 单词库 ============ -->
   <section id="tab-library" class="view active">
-    <div class="card">
-      <div class="row between">
-        <h2>词库文件</h2>
-        <!-- 状态移到了右下角悬浮 -->
-      </div>
-      <p class="hint" id="fs-hint">连接一个文件夹后，单词会自动保存为其中的 <code>words.json</code>，打开网页自动读取；把这个文件夹拷到别的电脑就能带走全部单词。<b>浏览器弹出授权时请选「每次访问都允许」。</b></p>
-      <div class="row">
-        <button id="btn-fs-connect" class="btn primary">连接文件夹…</button>
-        <button id="btn-fs-disconnect" class="btn ghost" hidden>断开连接</button>
-      </div>
-    </div>
-
+    
     <div class="card">
       <h2>导入单词</h2>
       <p class="hint">格式：每行一条 <code>*单词 /音标/ 翻译</code>（<code>*</code> 和音标可省略）。用 <code>##分类名</code> 设分类、<code>#分组名</code> 设分组，或直接一行 <code>#分类/分组</code>（如 <code>#四年级上册/Unit 1</code>）；也兼容「单词,翻译」格式。<b>短语也能直接导入</b>。相同单词在不同分组可以共存。</p>
@@ -123,7 +107,6 @@
         <p class="big-num" id="start-count">0</p>
         <p class="hint">个单词待练习</p>
         
-        <!-- 优化：紧凑的左右并排布局 -->
         <div class="start-options">
           <div class="opt-item">
             <label for="start-group">选择分组</label>
@@ -274,10 +257,9 @@
   </section>
 </main>
 
-<footer class="footer">单词默认保存在浏览器（localStorage）；连接文件夹后自动保存到 words.json。清除浏览器数据会丢失本地副本，建议定期备份。</footer>
+<footer class="footer">单词保存在浏览器（localStorage）并自动同步至 GitHub。清除浏览器数据会丢失本地副本，建议定期导出 CSV 备份。</footer>
 
-<!-- 悬浮同步状态气泡 -->
-<div id="fs-status" class="fs-float">⚪ 未连接</div>
+<!-- 悬浮同步状态气泡（仅保留云端） -->
 <div id="gh-status" class="fs-float gh-float" hidden>☁️ 未同步</div>
 
 <script src="app.js"></script>
