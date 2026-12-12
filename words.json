@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-12T16:05:19.662Z",
+  "savedAt": "2026-12-12T16:05:38.486Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -2681,6 +2681,104 @@
       "trans": "购买",
       "phon": "/baɪ/",
       "groupId": "mxjyiv2j8ql3u"
+    },
+    {
+      "id": "mxklwfauda8p5",
+      "word": "firefighter",
+      "trans": "消防队员",
+      "phon": "/'faɪəfaɪtə(r)/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklwfauxjzq4",
+      "word": "why",
+      "trans": "为什么",
+      "phon": "/waɪ/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklwfau35ivt",
+      "word": "driver",
+      "trans": "司机",
+      "phon": "/'draɪvə(r)/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklwfauf3jrz",
+      "word": "cleaner",
+      "trans": "清洁工",
+      "phon": "/'kliːnə(r)/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklwfauslkov",
+      "word": "cook",
+      "trans": "厨师",
+      "phon": "/kʊk/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklwfauz6eyz",
+      "word": "delivery  worker",
+      "trans": "快递员",
+      "phon": "/dr'lɪvəri/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklwfaultnd0",
+      "word": "police  officer/'ɒfɪsə(r)/",
+      "trans": "警察；警员",
+      "phon": "/pə'liːs/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklwfaufb2n0",
+      "word": "a lot  of/əv/",
+      "trans": "大量；许多",
+      "phon": "/lɒt/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklwfaurf7bm",
+      "word": "now",
+      "trans": "现在",
+      "phon": "/nau/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklwfau181ar",
+      "word": "make the bed",
+      "trans": "铺床",
+      "phon": "/bed/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklwfauftq9m",
+      "word": "old",
+      "trans": "过去的；年纪大的；老的",
+      "phon": "/əʊld/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklwfau8rs55",
+      "word": "tell",
+      "trans": "讲述；告诉",
+      "phon": "/tel/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklwfau5hsjh",
+      "word": "everyone",
+      "trans": "每人",
+      "phon": "/'evriwʌn/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklwfaup7iky",
+      "word": "Ms  （",
+      "trans": "用于女子的姓氏或姓名前，不指明婚否）女士",
+      "phon": "/mɪz/",
+      "groupId": ""
     }
   ]
 }
