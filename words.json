@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-12T16:00:38.972Z",
+  "savedAt": "2026-12-12T16:02:34.025Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -833,27 +833,6 @@
       "trans": "面包",
       "phon": "/bred/",
       "groupId": "mxk0yzn8n3ov0"
-    },
-    {
-      "id": "mxk1432n4dm1u",
-      "word": "egg",
-      "trans": "（作食物用的）蛋；鸡蛋",
-      "phon": "/eɡ/",
-      "groupId": "mxjyiv2je2bzg"
-    },
-    {
-      "id": "mxk1432nce5uz",
-      "word": "milk",
-      "trans": "（牛或羊等的）奶",
-      "phon": "/mɪlk/",
-      "groupId": "mxjyiv2je2bzg"
-    },
-    {
-      "id": "mxk1432nlyyo3",
-      "word": "noodle",
-      "trans": "（常用复数）面条",
-      "phon": "/'nuːdl/",
-      "groupId": "mxjyiv2je2bzg"
     },
     {
       "id": "mxk1432nd1uza",
