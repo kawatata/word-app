@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-12T16:06:25.810Z",
+  "savedAt": "2026-12-12T16:06:47.308Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -2779,6 +2779,174 @@
       "trans": "用于女子的姓氏或姓名前，不指明婚否）女士",
       "phon": "/mɪz/",
       "groupId": "mxjyiv2je2bzg"
+    },
+    {
+      "id": "mxklxweg51x3r",
+      "word": "speak",
+      "trans": "说话；发言",
+      "phon": "/spi:k/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxweghwlfc",
+      "word": "weather",
+      "trans": "天气",
+      "phon": "/'weðə(r)/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxweg4c826",
+      "word": "sunny",
+      "trans": "阳光充足的",
+      "phon": "/'sʌni/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegp6zje",
+      "word": "hot",
+      "trans": "热的",
+      "phon": "/hɒt/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegz5wxs",
+      "word": "bad",
+      "trans": "令人不快的；坏的",
+      "phon": "/bæd/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxweg52avx",
+      "word": "cold",
+      "trans": "冷的",
+      "phon": "/kəuld/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegy67sn",
+      "word": "windy",
+      "trans": "多风的",
+      "phon": "/'wɪndi/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegn94r5",
+      "word": "cloudy",
+      "trans": "多云的",
+      "phon": "/'klaudi/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegv29xe",
+      "word": "rainy",
+      "trans": "阴雨的",
+      "phon": "/'reɪni/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegos4j5",
+      "word": "snowy",
+      "trans": "多雪的",
+      "phon": "/'snəʊi/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegpkokt",
+      "word": "cool",
+      "trans": "凉爽的",
+      "phon": "/kuːl/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegyzbmn",
+      "word": "warm",
+      "trans": "温暖的",
+      "phon": "/wɔːm/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxweg0r2n7",
+      "word": "tomorrow",
+      "trans": "在明天",
+      "phon": "/təˈmɒrəʊ/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegmae7v",
+      "word": "rain",
+      "trans": "下雨；雨",
+      "phon": "/reɪn/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegwqc2f",
+      "word": "closed",
+      "trans": "关闭的",
+      "phon": "/kləʊzd/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegbpmhf",
+      "word": "film",
+      "trans": "电影",
+      "phon": "/film/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxweg8dxm4",
+      "word": "idea",
+      "trans": "想法；主意",
+      "phon": "/aɪˈdiə/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwega11sa",
+      "word": "fly",
+      "trans": "操纵（飞行器等）；飞",
+      "phon": "/flaɪ/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegdwcii",
+      "word": "kite",
+      "trans": "风筝",
+      "phon": "/kait/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxweg5c716",
+      "word": "snowman",
+      "trans": "雪人",
+      "phon": "/'snəʊmæn/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegbpg7d",
+      "word": "fun",
+      "trans": "享乐；乐趣",
+      "phon": "/fʌn/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegz7oh7",
+      "word": "their",
+      "trans": "他们的；她们的；它们的",
+      "phon": "/ðeə(r)/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegtmxeq",
+      "word": "swim",
+      "trans": "游泳",
+      "phon": "/swim/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklxwegwj7i3",
+      "word": "Sydney",
+      "trans": "悉尼",
+      "phon": "/'sidni/",
+      "groupId": ""
     }
   ]
 }
