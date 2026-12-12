@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-12T16:08:29.303Z",
+  "savedAt": "2026-12-12T16:09:32.566Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -3099,6 +3099,293 @@
       "trans": "然后；那时",
       "phon": "/ðen/",
       "groupId": "mxjyiv2jcqqu6"
+    },
+    {
+      "id": "mxkm1fx8lxn9a",
+      "word": "What's your mother's job?",
+      "trans": "你妈妈做什么工作？",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx81xp55",
+      "word": "She's a doctor.",
+      "trans": "她是医生。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8ly3x8",
+      "word": "Mum and Dad are busy and tired.",
+      "trans": "爸爸妈妈又忙又累。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8xnrjb",
+      "word": "What can we do for them?",
+      "trans": "我们能为他们做些什么？",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8pzqf3",
+      "word": "We can do some chores.",
+      "trans": "我们可以做一些家务活。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx81up69",
+      "word": "What's your friend's name?",
+      "trans": "你的朋友叫什么名字？",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8wjwar",
+      "word": "His name is Zhang Peng.",
+      "trans": "他叫张鹏。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8j7ydq",
+      "word": "He's tall and strong.",
+      "trans": "他又高又壮。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8tj5rh",
+      "word": "He's also kind. He often helps me.",
+      "trans": "他也很友善。他经常帮助我。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx89hdpw",
+      "word": "Who's your best friend?",
+      "trans": "谁是你最好的朋友？",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx89752f",
+      "word": "Chen Jie. She's funny. She often makes me smile.",
+      "trans": "陈杰。她很有趣。她经常让我开心。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8gq798",
+      "word": "There is a playground. We often play there.",
+      "trans": "那里有个游乐场。我们经常在那里玩儿。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8b4t0y",
+      "word": "There is a taijiquan club.",
+      "trans": "这里有一个太极拳俱乐部。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8su8qv",
+      "word": "There are many people.",
+      "trans": "这里有好多人。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8yxzuk",
+      "word": "There is a gym too.",
+      "trans": "这里还有一个体育馆。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx84duxc",
+      "word": "Great! Let's do some sports.",
+      "trans": "太棒了！我们一起做运动吧。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8m2hh2",
+      "word": "My favourite place is the museum.",
+      "trans": "我最喜欢的地方是博物馆。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8hpkun",
+      "word": "Our neighbour is a firefighter. He often helps people.",
+      "trans": "我们的邻居是消防员。他经常帮助别人。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx84neyd",
+      "word": "He's a school bus driver. He takes us to school every day.",
+      "trans": "他是校车司机。他每天送我们去学校。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8y8rwa",
+      "word": "That's an important job too!",
+      "trans": "那个工作也很重要！",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8f6z4t",
+      "word": "Chen Jie is making the bed.",
+      "trans": "陈杰正在铺床。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8uwb46",
+      "word": "In the kindergarten, John and Class One are singing songs together.",
+      "trans": "在幼儿园，约翰和一班（的小朋友们）在一起唱歌。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8qpwdm",
+      "word": "Hello! Mark speaking.",
+      "trans": "你好！我是马克。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8ht9nw",
+      "word": "Hi, Mark! This is John. What's the weather like in Sydney?",
+      "trans": "嗨，马克！我是约翰。悉尼的天气怎么样？",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8qveti",
+      "word": "Well, it's sunny today.",
+      "trans": "噢，今天是晴天。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8k1j8r",
+      "word": "It's only two degrees in Beijing.",
+      "trans": "北京只有两度。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8xvmz5",
+      "word": "It's raining now.",
+      "trans": "现在下雨了。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8x709s",
+      "word": "We can't play basketball in the park.",
+      "trans": "我们不能在公园打篮球了。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx84laai",
+      "word": "It's OK. We can go to the library.",
+      "trans": "没关系。我们可以去图书馆。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8bg5f1",
+      "word": "It's hot and sunny here.",
+      "trans": "这里很热，是个大晴天。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8h3dy5",
+      "word": "Their children swim in the pool.",
+      "trans": "他们的孩子在泳池里游泳。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8659d8",
+      "word": "Whose sweater is this, Mum?",
+      "trans": "这是谁的毛衣，妈妈？",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8r46zo",
+      "word": "It's your dad's.",
+      "trans": "是你爸爸的。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8j2fro",
+      "word": "Can I wear this new shirt today?",
+      "trans": "我今天可以穿这件新衬衫吗？",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8yrwx8",
+      "word": "Yes, but wear a coat too. It's cold and windy outside.",
+      "trans": "可以，但是再穿一件外套吧。外面有风，很冷。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8558cf",
+      "word": "Which season do you like?",
+      "trans": "你喜欢哪个季节？",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8jrxia",
+      "word": "Winter. It snows a lot.",
+      "trans": "冬天。冬天经常下雪。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8xuz3h",
+      "word": "I like winter too. There are many festivals.",
+      "trans": "我也喜欢冬天。（在冬天）有很多节日。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8aq5yx",
+      "word": "It's full of life.（",
+      "trans": "春天）充满生机。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx847kji",
+      "word": "And enjoy mooncakes.",
+      "trans": "还品尝月饼。",
+      "phon": "",
+      "groupId": ""
+    },
+    {
+      "id": "mxkm1fx8zh161",
+      "word": "Then spring comes again.",
+      "trans": "接着春天又来了。",
+      "phon": "",
+      "groupId": ""
     }
   ]
 }
