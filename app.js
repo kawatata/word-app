@@ -48,9 +48,10 @@ let selected = new Set();
 let collapsedCats = new Set(loadJSON(COLLAPSED_KEY, []));
 let dragGroupId = null;
 
-const saveWords = () => { saveJSON(WORDS_KEY, words); scheduleFileSync(); scheduleGhPush(); };
-const saveGroups = () => { saveJSON(GROUPS_KEY, groups); scheduleFileSync(); scheduleGhPush(); };
-const saveCategories = () => { saveJSON(CATEGORIES_KEY, categories); scheduleFileSync(); scheduleGhPush(); };
+// 移除了 scheduleFileSync() 调用
+const saveWords = () => { saveJSON(WORDS_KEY, words); scheduleGhPush(); };
+const saveGroups = () => { saveJSON(GROUPS_KEY, groups); scheduleGhPush(); };
+const saveCategories = () => { saveJSON(CATEGORIES_KEY, categories); scheduleGhPush(); };
 const saveSettings = () => saveJSON(SETTINGS_KEY, settings);
 const saveCollapsed = () => saveJSON(COLLAPSED_KEY, Array.from(collapsedCats));
 
@@ -426,7 +427,6 @@ function renderWordList() {
       badgeEl = document.createElement('span');
       badgeEl.className = 'badge';
       badgeEl.textContent = groupLabel(wg);
-      // 动态应用颜色
       const cat = getCategory(wg.cat);
       applyBadgeColor(badgeEl, cat ? cat.name : '未分类');
     }
@@ -1128,163 +1128,6 @@ $('#set-voice').addEventListener('change', e => { settings.voiceName = e.target.
 $('#btn-test-speak').addEventListener('click', () => speak('hello'));
 
 /* ================================================================
- * 文件同步
- * ================================================================ */
-const FILE_NAME = 'words.json';
-let dirHandle = null, fsReady = false, saveTimer = null;
-
-const idb = {
-  _db: null,
-  open() {
-    if (this._db) return Promise.resolve(this._db);
-    return new Promise((res, rej) => {
-      const rq = indexedDB.open('vw_fs', 1);
-      rq.onupgradeneeded = () => rq.result.createObjectStore('handles');
-      rq.onsuccess = () => { this._db = rq.result; res(rq.result); };
-      rq.onerror = () => rej(rq.error);
-    });
-  },
-  async set(key, val) { const db = await this.open(); await new Promise((res, rej) => { const tx = db.transaction('handles', 'readwrite'); tx.objectStore('handles').put(val, key); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); },
-  async get(key) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction('handles', 'readonly'); const rq = tx.objectStore('handles').get(key); rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); }); },
-  async del(key) { const db = await this.open(); await new Promise((res, rej) => { const tx = db.transaction('handles', 'readwrite'); tx.objectStore('handles').delete(key); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
-};
-
-function setFileSyncStatus(state) {
-  const el = $('#fs-status'); if (!el) return;
-  el.className = 'fs-float';
-  if (!dirHandle) { el.textContent = '⚪ 未连接'; return; }
-  if (!fsReady) { el.textContent = '⏸ 等待授权'; el.classList.add('wait'); return; }
-  if (state === 'saving') { el.textContent = '💾 保存中…'; el.classList.add('wait'); return; }
-  if (state === 'error') { el.textContent = '⚠️ 保存失败'; el.classList.add('err'); return; }
-  el.textContent = '✅ 已同步'; el.classList.add('ok');
-}
-function updateFileSyncUI() {
-  $('#btn-fs-disconnect').hidden = !dirHandle;
-  $('#btn-fs-connect').textContent = dirHandle ? '重新选择文件夹…' : '连接文件夹…';
-  setFileSyncStatus();
-}
-function scheduleFileSync() { if (!fsReady) return; clearTimeout(saveTimer); saveTimer = setTimeout(writeFileSync, 600); }
-
-async function readWordsFile() {
-  try {
-    const fh = await dirHandle.getFileHandle(FILE_NAME, { create: true });
-    const file = await fh.getFile();
-    const text = await file.text();
-    if (!text.trim()) return null;
-    const data = JSON.parse(text);
-    if (data && Array.isArray(data.words)) {
-      return { words: data.words, groups: Array.isArray(data.groups) ? data.groups : [], categories: Array.isArray(data.categories) ? data.categories : [], savedAt: data.savedAt };
-    }
-  } catch (e) {}
-  return null;
-}
-async function writeFileSync() {
-  if (!fsReady || !dirHandle) return;
-  try {
-    setFileSyncStatus('saving');
-    const fh = await dirHandle.getFileHandle(FILE_NAME, { create: true });
-    const w = await fh.createWritable();
-    await w.write(JSON.stringify({ version: 2, savedAt: new Date().toISOString(), categories, groups, words }, null, 2));
-    await w.close();
-    setFileSyncStatus();
-  } catch (e) {
-    setFileSyncStatus('error');
-    toast('保存到文件失败：' + (e.message || e) + '。请检查文件夹权限。', 'err');
-  }
-}
-
-async function connectFlow() {
-  fsReady = true;
-  const data = await readWordsFile();
-  if (data && data.words.length) {
-    const norm = normalizeData(data.words, data.groups, data.categories);
-    const same = dataSignature(norm.words, norm.groups, norm.categories) === dataSignature(words, groups, categories);
-    if (!same && words.length) {
-      const choice = prompt(
-        `文件里有 ${data.words.length} 个词，本地有 ${words.length} 个。\n` +
-        `文件保存时间：${data.savedAt ? new Date(data.savedAt).toLocaleString() : '未知'}\n\n` +
-        `输入 1：用文件覆盖本地\n` +
-        `输入 2：保留本地并写入文件\n` +
-        `输入 3：合并两边（按词+分组去重）\n` +
-        `直接回车：取消（保持现状）`, '2');
-      if (choice === null) { updateFileSyncUI(); return; }
-      if (choice.trim() === '1') {
-        words = norm.words; groups = norm.groups; categories = norm.categories;
-        saveWords(); saveGroups(); saveCategories();
-      } else if (choice.trim() === '3') {
-        const seen = new Set(words.map(w => (w.word || '').toLowerCase() + '|' + w.groupId));
-        const gmap = {};
-        norm.groups.forEach(g => { gmap[g.id] = g; });
-        norm.categories.forEach(c => {
-          let lc = categories.find(x => x.name === c.name);
-          if (!lc) { lc = { id: uid(), name: c.name }; categories.push(lc); }
-          gmap[c.id + '|cat'] = lc.id;
-        });
-        norm.groups.forEach(g => {
-          const catId = g.cat ? gmap[g.cat + '|cat'] || '' : '';
-          let lg = groups.find(x => x.name === g.name && x.cat === catId);
-          if (!lg) { lg = { id: uid(), name: g.name, cat: catId }; groups.push(lg); }
-          gmap[g.id + '|grp'] = lg.id;
-        });
-        norm.words.forEach(w => {
-          const gid = w.groupId ? gmap[w.groupId + '|grp'] || '' : '';
-          const key = (w.word || '').toLowerCase() + '|' + gid;
-          if (!seen.has(key)) { seen.add(key); words.push({ id: uid(), word: w.word, trans: w.trans, phon: w.phon || '', groupId: gid }); }
-        });
-        saveWords(); saveGroups(); saveCategories();
-      }
-    }
-  }
-  await writeFileSync();
-  updateFileSyncUI();
-  refreshAll();
-}
-
-async function pickFolder() {
-  const dir = await window.showDirectoryPicker({ mode: 'readwrite' });
-  dirHandle = dir;
-  try { await idb.set('dir', dir); } catch (e) {}
-  await connectFlow();
-}
-
-async function initFs() {
-  if (!('showDirectoryPicker' in window)) {
-    $('#btn-fs-connect').disabled = true;
-    $('#fs-hint').textContent = '当前浏览器不支持文件自动保存，请用 Chrome / Edge。单词仍保存在浏览器中，可用「导出 CSV」备份。';
-    updateFileSyncUI(); return;
-  }
-  try {
-    const dir = await idb.get('dir');
-    if (!dir) { updateFileSyncUI(); return; }
-    dirHandle = dir;
-    let perm = await dir.queryPermission({ mode: 'readwrite' });
-    if (perm === 'granted') { await connectFlow(); return; }
-    try {
-      const req = await dir.requestPermission({ mode: 'readwrite' });
-      if (req === 'granted') { await connectFlow(); return; }
-    } catch (e) {}
-    $('#fs-banner').hidden = false;
-    updateFileSyncUI();
-  } catch (e) { dirHandle = null; updateFileSyncUI(); }
-}
-
-$('#btn-fs-connect').addEventListener('click', async () => {
-  try { await pickFolder(); } catch (e) { if (e && e.name !== 'AbortError') toast('连接失败：' + (e.message || e), 'err'); }
-});
-$('#btn-fs-reconnect').addEventListener('click', async () => {
-  try {
-    const perm = await dirHandle.requestPermission({ mode: 'readwrite' });
-    if (perm === 'granted') { $('#fs-banner').hidden = true; await connectFlow(); }
-  } catch (e) { toast('授权失败：' + (e.message || e), 'err'); }
-});
-$('#btn-fs-disconnect').addEventListener('click', async () => {
-  if (!confirm('断开后单词只保存在浏览器里（可用「导出 CSV」备份），确定断开吗？')) return;
-  dirHandle = null; fsReady = false;
-  try { await idb.del('dir'); } catch (e) {}
-  updateFileSyncUI();
-});
-
-/* ================================================================
  * GitHub 云同步（跨设备共享词库）
  * ================================================================ */
 const GH_KEY = 'vw_gh_sync_v1';
@@ -1545,20 +1388,20 @@ renderWordList();
 renderStart();
 syncSettingsUI();
 updateSelBar();
-initFs();
-initGh();
+initGh(); // 只保留 GitHub 初始化
 
 document.addEventListener('keydown', e => {
   if (!$('#tab-practice').classList.contains('active')) return;
   if ($('#view-result').classList.contains('active') && e.key === 'Enter') { $('#btn-next').click(); }
-});/* ================================================================
+});
+
+/* ================================================================
  * 暗黑模式切换逻辑
  * ================================================================ */
 (function initTheme() {
   const savedTheme = localStorage.getItem('vw_theme');
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   
-  // 如果保存过，用保存的；否则跟随系统
   const currentTheme = savedTheme || (prefersDark ? 'dark' : 'light');
   
   if (currentTheme === 'dark') {
