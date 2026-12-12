@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-12T15:24:09.633Z",
+  "savedAt": "2026-12-12T16:00:25.063Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -2576,6 +2576,132 @@
       "trans": "噢，再切一块给小狗。",
       "phon": "",
       "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxklppgq896if",
+      "word": "afternoon",
+      "trans": "下午",
+      "phon": "/ˌɑːftəˈnuːn/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgqwctt8",
+      "word": "there  （",
+      "trans": "表示存在或发生）；在那里",
+      "phon": "/ðeə(r)/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgqc8pgy",
+      "word": "playground",
+      "trans": "游乐场；操场",
+      "phon": "/'pleɪgraʊnd/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgqszsz8",
+      "word": "park",
+      "trans": "公园",
+      "phon": "/pa:k/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgq87ijy",
+      "word": "over",
+      "trans": "在…… 的远端 (或对面)",
+      "phon": "/'əʊvə(r)/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgqtbasj",
+      "word": "hospital",
+      "trans": "医院",
+      "phon": "/'hospɪtl/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgqohnyw",
+      "word": "shop",
+      "trans": "商店",
+      "phon": "/ʃɒp/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgqu77ch",
+      "word": "toilet",
+      "trans": "厕所；卫生间",
+      "phon": "/'tɔɪlət/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgqz5o3q",
+      "word": "bus  stop/stɒp/",
+      "trans": "公共汽车站",
+      "phon": "/bʌs/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgqiqsnu",
+      "word": "library",
+      "trans": "图书馆",
+      "phon": "/'laɪbrəri/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgq7b6pn",
+      "word": "sport",
+      "trans": "体育运动",
+      "phon": "/spɔːt/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgqcgptl",
+      "word": "walk",
+      "trans": "散步；行走",
+      "phon": "/wɔːk/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgqvf4ph",
+      "word": "community",
+      "trans": "社区",
+      "phon": "/kə'mjuːnəti/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgq163o0",
+      "word": "favourite",
+      "trans": "最喜欢的",
+      "phon": "/'feɪvərɪt/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgqmmqjp",
+      "word": "place",
+      "trans": "地方；场所",
+      "phon": "/pleis/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgqsl6w9",
+      "word": "photo",
+      "trans": "照片",
+      "phon": "/'fəʊtəʊ/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgq2w89v",
+      "word": "story",
+      "trans": "故事",
+      "phon": "/'stɔːri/",
+      "groupId": ""
+    },
+    {
+      "id": "mxklppgqgi02n",
+      "word": "buy",
+      "trans": "购买",
+      "phon": "/baɪ/",
+      "groupId": ""
     }
   ]
 }
