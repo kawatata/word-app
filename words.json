@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-12T16:07:34.888Z",
+  "savedAt": "2026-12-12T16:07:47.277Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -2953,147 +2953,147 @@
       "word": "whose",
       "trans": "谁的",
       "phon": "/huːz/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx46rmoyu",
       "word": "sweater",
       "trans": "毛衣",
       "phon": "/'swetə(r)/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx46z8to1",
       "word": "sock",
       "trans": "短袜",
       "phon": "/spk/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx46unkao",
       "word": "mine",
       "trans": "我的",
       "phon": "/main/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx46r40tr",
       "word": "wear",
       "trans": "穿；戴",
       "phon": "/weə(r)/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx461ehv6",
       "word": "shirt",
       "trans": "衬衫",
       "phon": "/ʃɜːt/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx46plf4y",
       "word": "coat",
       "trans": "大衣；外套",
       "phon": "/kəʊt/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx469gys1",
       "word": "dress",
       "trans": "连衣裙",
       "phon": "/dres/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx460cieq",
       "word": "which",
       "trans": "哪一个；哪一些",
       "phon": "/wɪtʃ/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx46x55pm",
       "word": "season",
       "trans": "季节",
       "phon": "/'si:zn/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx46l1pqy",
       "word": "winter",
       "trans": "冬天",
       "phon": "/'wɪntə(r)/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx46wvcze",
       "word": "snow",
       "trans": "下雪；雪",
       "phon": "/snəʊ/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx4676ify",
       "word": "get together",
       "trans": "聚会",
       "phon": "",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx462p6ai",
       "word": "spring",
       "trans": "春天",
       "phon": "/sprɪŋ/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx46lwtcc",
       "word": "summer",
       "trans": "夏天",
       "phon": "/'sʌmə(r)/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx465zrs0",
       "word": "autumn",
       "trans": "秋天",
       "phon": "/'ɔ:təm/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx463gp1f",
       "word": "T‑shirt   T",
       "trans": "恤衫",
       "phon": "/'tiːʃɜːt/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx463urr3",
       "word": "fall",
       "trans": "落下",
       "phon": "/fɔːl/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx46e4e1t",
       "word": "leaf   (",
       "trans": "复数 leaves /liːvz/) 叶",
       "phon": "/liːf/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx46k9lm8",
       "word": "glove",
       "trans": "手套",
       "phon": "/glʌv/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     },
     {
       "id": "mxklyx46olywx",
       "word": "then",
       "trans": "然后；那时",
       "phon": "/ðen/",
-      "groupId": ""
+      "groupId": "mxjyiv2jcqqu6"
     }
   ]
 }
