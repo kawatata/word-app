@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-12T16:05:38.486Z",
+  "savedAt": "2026-12-12T16:06:25.810Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -2687,98 +2687,98 @@
       "word": "firefighter",
       "trans": "消防队员",
       "phon": "/'faɪəfaɪtə(r)/",
-      "groupId": ""
+      "groupId": "mxjyiv2je2bzg"
     },
     {
       "id": "mxklwfauxjzq4",
       "word": "why",
       "trans": "为什么",
       "phon": "/waɪ/",
-      "groupId": ""
+      "groupId": "mxjyiv2je2bzg"
     },
     {
       "id": "mxklwfau35ivt",
       "word": "driver",
       "trans": "司机",
       "phon": "/'draɪvə(r)/",
-      "groupId": ""
+      "groupId": "mxjyiv2je2bzg"
     },
     {
       "id": "mxklwfauf3jrz",
       "word": "cleaner",
       "trans": "清洁工",
       "phon": "/'kliːnə(r)/",
-      "groupId": ""
+      "groupId": "mxjyiv2je2bzg"
     },
     {
       "id": "mxklwfauslkov",
       "word": "cook",
       "trans": "厨师",
       "phon": "/kʊk/",
-      "groupId": ""
+      "groupId": "mxjyiv2je2bzg"
     },
     {
       "id": "mxklwfauz6eyz",
       "word": "delivery  worker",
       "trans": "快递员",
       "phon": "/dr'lɪvəri/",
-      "groupId": ""
+      "groupId": "mxjyiv2je2bzg"
     },
     {
       "id": "mxklwfaultnd0",
       "word": "police  officer/'ɒfɪsə(r)/",
       "trans": "警察；警员",
       "phon": "/pə'liːs/",
-      "groupId": ""
+      "groupId": "mxjyiv2je2bzg"
     },
     {
       "id": "mxklwfaufb2n0",
       "word": "a lot  of/əv/",
       "trans": "大量；许多",
       "phon": "/lɒt/",
-      "groupId": ""
+      "groupId": "mxjyiv2je2bzg"
     },
     {
       "id": "mxklwfaurf7bm",
       "word": "now",
       "trans": "现在",
       "phon": "/nau/",
-      "groupId": ""
+      "groupId": "mxjyiv2je2bzg"
     },
     {
       "id": "mxklwfau181ar",
       "word": "make the bed",
       "trans": "铺床",
       "phon": "/bed/",
-      "groupId": ""
+      "groupId": "mxjyiv2je2bzg"
     },
     {
       "id": "mxklwfauftq9m",
       "word": "old",
       "trans": "过去的；年纪大的；老的",
       "phon": "/əʊld/",
-      "groupId": ""
+      "groupId": "mxjyiv2je2bzg"
     },
     {
       "id": "mxklwfau8rs55",
       "word": "tell",
       "trans": "讲述；告诉",
       "phon": "/tel/",
-      "groupId": ""
+      "groupId": "mxjyiv2je2bzg"
     },
     {
       "id": "mxklwfau5hsjh",
       "word": "everyone",
       "trans": "每人",
       "phon": "/'evriwʌn/",
-      "groupId": ""
+      "groupId": "mxjyiv2je2bzg"
     },
     {
       "id": "mxklwfaup7iky",
       "word": "Ms  （",
       "trans": "用于女子的姓氏或姓名前，不指明婚否）女士",
       "phon": "/mɪz/",
-      "groupId": ""
+      "groupId": "mxjyiv2je2bzg"
     }
   ]
 }
