@@ -1,0 +1,2581 @@
+{
+  "version": 2,
+  "savedAt": "2026-12-12T10:50:41.562Z",
+  "categories": [
+    {
+      "id": "mxjz8a03c7ceu",
+      "name": "四年级上册"
+    },
+    {
+      "id": "mxk0y6weu5cel",
+      "name": "三年级下册"
+    },
+    {
+      "id": "mxkab0x0sziuo",
+      "name": "三年级上册"
+    }
+  ],
+  "groups": [
+    {
+      "id": "mxjyiv2juqb7k",
+      "name": "unit 1",
+      "cat": "mxjz8a03c7ceu"
+    },
+    {
+      "id": "mxjyiv2ja59w8",
+      "name": "unit 2",
+      "cat": "mxjz8a03c7ceu"
+    },
+    {
+      "id": "mxjyiv2j8ql3u",
+      "name": "unit 3",
+      "cat": "mxjz8a03c7ceu"
+    },
+    {
+      "id": "mxjyiv2je2bzg",
+      "name": "unit 4",
+      "cat": "mxjz8a03c7ceu"
+    },
+    {
+      "id": "mxjyiv2j4ojlm",
+      "name": "unit 5",
+      "cat": "mxjz8a03c7ceu"
+    },
+    {
+      "id": "mxjyiv2jcqqu6",
+      "name": "unit 6",
+      "cat": "mxjz8a03c7ceu"
+    },
+    {
+      "id": "mxk0yqn73n5ed",
+      "name": "unit 1",
+      "cat": "mxk0y6weu5cel"
+    },
+    {
+      "id": "mxk0yu9pwziji",
+      "name": "unit 2",
+      "cat": "mxk0y6weu5cel"
+    },
+    {
+      "id": "mxk0ywz4217bw",
+      "name": "unit 3",
+      "cat": "mxk0y6weu5cel"
+    },
+    {
+      "id": "mxk0yzn8n3ov0",
+      "name": "unit 4",
+      "cat": "mxk0y6weu5cel"
+    },
+    {
+      "id": "mxk0z577aw83n",
+      "name": "unit 5",
+      "cat": "mxk0y6weu5cel"
+    },
+    {
+      "id": "mxk0ztev6q01t",
+      "name": "unit 6",
+      "cat": "mxk0y6weu5cel"
+    },
+    {
+      "id": "mxk16ejxj9b5f",
+      "name": "短语和词汇",
+      "cat": "mxk0y6weu5cel"
+    },
+    {
+      "id": "mxkadioq4tlxk",
+      "name": "unit 1",
+      "cat": "mxkab0x0sziuo"
+    },
+    {
+      "id": "mxkadmnzxjhaq",
+      "name": "unit 2",
+      "cat": "mxkab0x0sziuo"
+    },
+    {
+      "id": "mxkadp0eqxzxa",
+      "name": "unit 3",
+      "cat": "mxkab0x0sziuo"
+    },
+    {
+      "id": "mxkadrfjmc090",
+      "name": "unit 4",
+      "cat": "mxkab0x0sziuo"
+    },
+    {
+      "id": "mxkadtn20k5pw",
+      "name": "unit 5",
+      "cat": "mxkab0x0sziuo"
+    },
+    {
+      "id": "mxkaemdyi941z",
+      "name": "短语",
+      "cat": "mxkab0x0sziuo"
+    }
+  ],
+  "words": [
+    {
+      "id": "mxjyoaaqnbxu2",
+      "word": "PE",
+      "trans": "体育（课）",
+      "phon": "/ˌpiːˈiː/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaqkoq6f",
+      "word": "job",
+      "trans": "工作；职业",
+      "phon": "/dʒɒb/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaqgkoh9",
+      "word": "doctor",
+      "trans": "医生",
+      "phon": "/'dɒktə(r)/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaq28s6g",
+      "word": "farmer",
+      "trans": "农场主；农民",
+      "phon": "/'fɑ:mə(r)/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaq9vlsc",
+      "word": "nurse",
+      "trans": "护士",
+      "phon": "/nɜːs/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaqvlio5",
+      "word": "office",
+      "trans": "worker/'wɜːkə(r)/ 公司职员",
+      "phon": "/'ɒfɪs/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaqu5bdh",
+      "word": "factory",
+      "trans": "worker 工厂工人",
+      "phon": "/'fæktri/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaqkhvfi",
+      "word": "busy",
+      "trans": "忙碌的",
+      "phon": "/'bɪzi/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaqxglpt",
+      "word": "tired",
+      "trans": "疲倦的",
+      "phon": "/'taɪəd/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaqr7ygz",
+      "word": "chore",
+      "trans": "家庭杂务",
+      "phon": "/tʃɔː(r)/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaqqu7hj",
+      "word": "cook",
+      "trans": "烹饪；煮",
+      "phon": "/kuk/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaqr44bm",
+      "word": "clean",
+      "trans": "打扫；干净的",
+      "phon": "/kliːn/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaqzztma",
+      "word": "room",
+      "trans": "房间",
+      "phon": "/ru:m/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaq6dxeu",
+      "word": "look",
+      "trans": "after 照顾",
+      "phon": "",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaq0eqyq",
+      "word": "sweep",
+      "trans": "扫",
+      "phon": "/swiːp/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaq21j9v",
+      "word": "floor",
+      "trans": "地板；地面",
+      "phon": "/flɔː(r)/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaq0birw",
+      "word": "together",
+      "trans": "在一起；共同",
+      "phon": "/tə'geðə(r)/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaq1dt0j",
+      "word": "people",
+      "trans": "人；人们",
+      "phon": "/'pi:pl/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjyoaaqot6h2",
+      "word": "child",
+      "trans": "（复数 children /'tʃɪldrən/）儿童；小孩",
+      "phon": "/tʃaɪld/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxjz9jwyu32wy",
+      "word": "his",
+      "trans": "他的",
+      "phon": "/hɪz/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxjz9jwyizyw1",
+      "word": "strong",
+      "trans": "强壮的",
+      "phon": "/strɒŋ/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxjz9jwynu9a2",
+      "word": "hair",
+      "trans": "头发",
+      "phon": "/heə(r)/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxjz9jwyozi8v",
+      "word": "also",
+      "trans": "也",
+      "phon": "/'ɔːlsəʊ/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxjz9jwyptlgn",
+      "word": "kind",
+      "trans": "友好的",
+      "phon": "/kaɪnd/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxjz9jwy6dk3z",
+      "word": "quiet",
+      "trans": "文静的",
+      "phon": "/'kwaɪət/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxjz9jwyo9o4a",
+      "word": "best",
+      "trans": "最好的",
+      "phon": "/best/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxjz9jwys6y47",
+      "word": "read",
+      "trans": "阅读",
+      "phon": "/riːd/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxjz9jwyg4a6d",
+      "word": "Chinese",
+      "trans": "中文；中国人；中国的",
+      "phon": "/ˌtʃaɪˈniːz/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxjz9jwyxpg29",
+      "word": "play",
+      "trans": "玩耍",
+      "phon": "/pleɪ/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxjz9jwydrpvn",
+      "word": "game",
+      "trans": "游戏",
+      "phon": "/geɪm/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxjz9jwy8qnz8",
+      "word": "football",
+      "trans": "足球运动",
+      "phon": "/'fʊtbɔːl/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxjz9jwy5s4du",
+      "word": "basketball",
+      "trans": "篮球运动",
+      "phon": "/'ba:skɪtbɔːl/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxjz9jwydgekl",
+      "word": "always",
+      "trans": "总是",
+      "phon": "/'ɔ:lweɪz/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxk111cifka7k",
+      "word": "where",
+      "trans": "在哪里；到哪里",
+      "phon": "/weə(r)/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111ciluu34",
+      "word": "from",
+      "trans": "（表示来源）来自，从…… 来",
+      "phon": "/frɒm/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxk111ci7qusx",
+      "word": "about",
+      "trans": "大约；左右",
+      "phon": "/ə'baut/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111ciraylx",
+      "word": "today",
+      "trans": "今天",
+      "phon": "/tə'deɪ/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111cixvhis",
+      "word": "teacher",
+      "trans": "教师",
+      "phon": "/'tiːtʃə(r)/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111cinzok1",
+      "word": "student",
+      "trans": "学生",
+      "phon": "/'stjuːdnt/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111ciy3onm",
+      "word": "after",
+      "trans": "在…… 后面",
+      "phon": "/'ɑːftə(r)/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111ci6ei8w",
+      "word": "who",
+      "trans": "谁；什么人",
+      "phon": "/huː/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111cip56l3",
+      "word": "girl",
+      "trans": "女孩",
+      "phon": "/ɡɜːl/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111ci3ph7p",
+      "word": "neighbour",
+      "trans": "邻居",
+      "phon": "/'neɪbə(r)/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111ci6bp1m",
+      "word": "boy",
+      "trans": "男孩",
+      "phon": "/bɔɪ/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111cixxnvo",
+      "word": "woman",
+      "trans": "成年女子；妇女",
+      "phon": "/'wʊmən/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111ciqzfdz",
+      "word": "man",
+      "trans": "成年男子；男人",
+      "phon": "/mæn/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111cio0l6b",
+      "word": "Mr",
+      "trans": "（用于男子的姓氏或姓名前）先生",
+      "phon": "/'mɪstə(r)/",
+      "groupId": "mxjyiv2juqb7k"
+    },
+    {
+      "id": "mxk111cikp22s",
+      "word": "classmate",
+      "trans": "同班同学",
+      "phon": "/'klɑːsmeɪt/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111ci92jhi",
+      "word": "he",
+      "trans": "他",
+      "phon": "/hiː/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111cijw9y2",
+      "word": "English",
+      "trans": "英语的；英语",
+      "phon": "/'ɪŋɡlɪʃ/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111ciad4t6",
+      "word": "she",
+      "trans": "她",
+      "phon": "/ʃiː/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111ci0t8gh",
+      "word": "very",
+      "trans": "很；非常；十分",
+      "phon": "/'veri/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111cizvfob",
+      "word": "UK",
+      "trans": "英国",
+      "phon": "/ˌjuː 'keɪ/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111ci6a2uw",
+      "word": "China",
+      "trans": "中国",
+      "phon": "/'tʃaɪnə/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111ciz7vya",
+      "word": "Canada",
+      "trans": "加拿大",
+      "phon": "/'kænədə/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk111ciry7tc",
+      "word": "USA",
+      "trans": "美国",
+      "phon": "/ˌjuː es 'eɪ/",
+      "groupId": "mxk0yqn73n5ed"
+    },
+    {
+      "id": "mxk11ls0dwrbr",
+      "word": "has",
+      "trans": "（have的第三人称单数形式）具有（某种外表、特性或特征）",
+      "phon": "/hæz/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxk11ls0656dm",
+      "word": "long",
+      "trans": "（长度或距离）长的",
+      "phon": "/lɒŋ/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxk11ls0efr3a",
+      "word": "body",
+      "trans": "身体",
+      "phon": "/'bɒdi/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0ei51s",
+      "word": "short",
+      "trans": "短的；个子矮的",
+      "phon": "/ʃɔːt/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls00wpnb",
+      "word": "leg",
+      "trans": "腿",
+      "phon": "/leɡ/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0uwpqb",
+      "word": "right",
+      "trans": "（意见或判断）准确，确切，恰当",
+      "phon": "/raɪt/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxk11ls0aw51s",
+      "word": "fat",
+      "trans": "肥的；肥胖的",
+      "phon": "/fæt/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0mcp9p",
+      "word": "thin",
+      "trans": "瘦的",
+      "phon": "/θɪn/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0bcsz7",
+      "word": "slow",
+      "trans": "缓慢的；慢的",
+      "phon": "/sləʊ/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0hs42n",
+      "word": "love",
+      "trans": "喜爱；爱",
+      "phon": "/lʌv/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0yq8eh",
+      "word": "tail",
+      "trans": "尾；尾巴",
+      "phon": "/teɪl/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0cww9j",
+      "word": "her",
+      "trans": "她；她的",
+      "phon": "/hɜː(r)/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0luhz6",
+      "word": "gift",
+      "trans": "礼物",
+      "phon": "/ɡɪft/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0h3stp",
+      "word": "picture",
+      "trans": "图画；绘画",
+      "phon": "/'pɪktʃə(r)/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0j6b8v",
+      "word": "card",
+      "trans": "贺卡；慰问卡；卡片",
+      "phon": "/kɑːd/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls04x7d5",
+      "word": "sing",
+      "trans": "唱（歌）；演唱",
+      "phon": "/sɪŋ/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0rgcof",
+      "word": "dance",
+      "trans": "跳舞",
+      "phon": "/dɑːns/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0zzpkc",
+      "word": "face",
+      "trans": "脸；面孔",
+      "phon": "/feɪs/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0jiabw",
+      "word": "all",
+      "trans": "所有；全部",
+      "phon": "/ɔːl/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0oltwc",
+      "word": "so",
+      "trans": "（表示大小或数量）这么，那么",
+      "phon": "/səʊ/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxk11ls0cjzh8",
+      "word": "talk",
+      "trans": "（用某种语言）讲，说；说话",
+      "phon": "/tɔːk/",
+      "groupId": "mxjyiv2ja59w8"
+    },
+    {
+      "id": "mxk11ls0cz4zq",
+      "word": "song",
+      "trans": "歌；歌曲",
+      "phon": "/sɒŋ/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0xdd3i",
+      "word": "or",
+      "trans": "或；或者；还是",
+      "phon": "/ɔː(r)/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk11ls0z04rk",
+      "word": "much",
+      "trans": "许多；大量",
+      "phon": "/mʌtʃ/",
+      "groupId": "mxk0yu9pwziji"
+    },
+    {
+      "id": "mxk136q1xt3di",
+      "word": "eraser",
+      "trans": "橡皮",
+      "phon": "/ɪ'reɪzə(r)/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q14h0l7",
+      "word": "find",
+      "trans": "找到；找回",
+      "phon": "/faɪnd/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q1uvm0v",
+      "word": "ruler",
+      "trans": "直尺",
+      "phon": "/'ruːlə(r)/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q1zd4rb",
+      "word": "pen",
+      "trans": "钢笔",
+      "phon": "/pen/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q16qdin",
+      "word": "pencil",
+      "trans": "铅笔",
+      "phon": "/'pensl/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q1vl05s",
+      "word": "book",
+      "trans": "书；书籍",
+      "phon": "/bʊk/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q1k0opx",
+      "word": "bag",
+      "trans": "包；袋",
+      "phon": "/bæɡ/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q1qjzz6",
+      "word": "paper",
+      "trans": "纸",
+      "phon": "/'peɪpə(r)/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q18mmm8",
+      "word": "these",
+      "trans": "这些",
+      "phon": "/ðiːz/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q15cyuz",
+      "word": "see",
+      "trans": "看见",
+      "phon": "/siː/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q1y8p08",
+      "word": "smell",
+      "trans": "闻（气味）",
+      "phon": "/smel/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q1v2qlh",
+      "word": "taste",
+      "trans": "尝（味道）",
+      "phon": "/teɪst/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q1umbbl",
+      "word": "hear",
+      "trans": "听见；听到",
+      "phon": "/hɪə(r)/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q10bywe",
+      "word": "touch",
+      "trans": "触摸；碰",
+      "phon": "/tʌtʃ/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q1i2zy9",
+      "word": "learn",
+      "trans": "学；学习",
+      "phon": "/lɜːn/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q1yqsgs",
+      "word": "nose",
+      "trans": "鼻；鼻子",
+      "phon": "/nəʊz/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q123eab",
+      "word": "tongue",
+      "trans": "舌；舌头",
+      "phon": "/tʌŋ/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q1g41ej",
+      "word": "class",
+      "trans": "课；班级",
+      "phon": "/klɑːs/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q1v2wm0",
+      "word": "in  class",
+      "trans": "在课堂上",
+      "phon": "/ɪn/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk136q195v9e",
+      "word": "computer",
+      "trans": "计算机；电脑",
+      "phon": "/kəm'pjuːtə(r)/",
+      "groupId": "mxk0ywz4217bw"
+    },
+    {
+      "id": "mxk1432njkqtz",
+      "word": "breakfast",
+      "trans": "早餐；早饭",
+      "phon": "/'brekfəst/",
+      "groupId": "mxk0yzn8n3ov0"
+    },
+    {
+      "id": "mxk1432n30tx3",
+      "word": "time",
+      "trans": "时间",
+      "phon": "/taɪm/",
+      "groupId": "mxk0yzn8n3ov0"
+    },
+    {
+      "id": "mxk1432n9zywo",
+      "word": "bread",
+      "trans": "面包",
+      "phon": "/bred/",
+      "groupId": "mxk0yzn8n3ov0"
+    },
+    {
+      "id": "mxk1432n4dm1u",
+      "word": "egg",
+      "trans": "（作食物用的）蛋；鸡蛋",
+      "phon": "/eɡ/",
+      "groupId": "mxjyiv2je2bzg"
+    },
+    {
+      "id": "mxk1432nce5uz",
+      "word": "milk",
+      "trans": "（牛或羊等的）奶",
+      "phon": "/mɪlk/",
+      "groupId": "mxjyiv2je2bzg"
+    },
+    {
+      "id": "mxk1432nlyyo3",
+      "word": "noodle",
+      "trans": "（常用复数）面条",
+      "phon": "/'nuːdl/",
+      "groupId": "mxjyiv2je2bzg"
+    },
+    {
+      "id": "mxk1432nd1uza",
+      "word": "juice",
+      "trans": "果汁",
+      "phon": "/dʒuːs/",
+      "groupId": "mxk0yzn8n3ov0"
+    },
+    {
+      "id": "mxk1432ntnba5",
+      "word": "rice",
+      "trans": "大米",
+      "phon": "/raɪs/",
+      "groupId": "mxk0yzn8n3ov0"
+    },
+    {
+      "id": "mxk1432numrmc",
+      "word": "meat",
+      "trans": "肉",
+      "phon": "/miːt/",
+      "groupId": "mxk0yzn8n3ov0"
+    },
+    {
+      "id": "mxk1432non0du",
+      "word": "vegetable",
+      "trans": "蔬菜",
+      "phon": "/'vedʒtəbl/",
+      "groupId": "mxk0yzn8n3ov0"
+    },
+    {
+      "id": "mxk1432nr99en",
+      "word": "healthy",
+      "trans": "健康的",
+      "phon": "/'helθi/",
+      "groupId": "mxk0yzn8n3ov0"
+    },
+    {
+      "id": "mxk1432ngz6ng",
+      "word": "plate",
+      "trans": "盘子",
+      "phon": "/pleɪt/",
+      "groupId": "mxk0yzn8n3ov0"
+    },
+    {
+      "id": "mxk1432n3n5de",
+      "word": "soup",
+      "trans": "汤",
+      "phon": "/suːp/",
+      "groupId": "mxk0yzn8n3ov0"
+    },
+    {
+      "id": "mxk1432nyoiga",
+      "word": "fruit",
+      "trans": "水果",
+      "phon": "/fruːt/",
+      "groupId": "mxk0yzn8n3ov0"
+    },
+    {
+      "id": "mxk1432nczt0p",
+      "word": "colourful",
+      "trans": "五彩缤纷的",
+      "phon": "/'kʌləfl/",
+      "groupId": "mxk0yzn8n3ov0"
+    },
+    {
+      "id": "mxk1432nsz9nr",
+      "word": "candy",
+      "trans": "糖果",
+      "phon": "/'kændi/",
+      "groupId": "mxk0yzn8n3ov0"
+    },
+    {
+      "id": "mxk1432nwm594",
+      "word": "yummy",
+      "trans": "很好吃的",
+      "phon": "/'jʌmi/",
+      "groupId": "mxk0yzn8n3ov0"
+    },
+    {
+      "id": "mxk14w7u8s4k3",
+      "word": "at",
+      "trans": "在（某处）",
+      "phon": "/æt/",
+      "groupId": "mxk0z577aw83n"
+    },
+    {
+      "id": "mxk14w7ukhwyh",
+      "word": "boat",
+      "trans": "小船；舟",
+      "phon": "/bəʊt/",
+      "groupId": "mxk0z577aw83n"
+    },
+    {
+      "id": "mxk14w7uahdki",
+      "word": "cool",
+      "trans": "（因时髦、漂亮且与众不同而）酷的，绝妙的",
+      "phon": "/kuːl/",
+      "groupId": "mxjyiv2j4ojlm"
+    },
+    {
+      "id": "mxk14w7u0r35j",
+      "word": "keep",
+      "trans": "保有；留着",
+      "phon": "/kiːp/",
+      "groupId": "mxk0z577aw83n"
+    },
+    {
+      "id": "mxk14w7uf2wvd",
+      "word": "home",
+      "trans": "家；住所",
+      "phon": "/həʊm/",
+      "groupId": "mxk0z577aw83n"
+    },
+    {
+      "id": "mxk14w7u20b9b",
+      "word": "ball",
+      "trans": "球",
+      "phon": "/bɔːl/",
+      "groupId": "mxk0z577aw83n"
+    },
+    {
+      "id": "mxk14w7umez6r",
+      "word": "doll",
+      "trans": "玩偶；玩具娃娃",
+      "phon": "/dɒl/",
+      "groupId": "mxk0z577aw83n"
+    },
+    {
+      "id": "mxk14w7u6ftpl",
+      "word": "car",
+      "trans": "小汽车；轿车",
+      "phon": "/kɑː(r)/",
+      "groupId": "mxk0z577aw83n"
+    },
+    {
+      "id": "mxk14w7uo5vyy",
+      "word": "on",
+      "trans": "（覆盖、附着）在…… 上",
+      "phon": "/ɒn/",
+      "groupId": "mxjyiv2j4ojlm"
+    },
+    {
+      "id": "mxk14w7u729do",
+      "word": "shelf",
+      "trans": "（复数 shelves /ʃelvz/）架子",
+      "phon": "/ʃelf/",
+      "groupId": "mxjyiv2j4ojlm"
+    },
+    {
+      "id": "mxk14w7udm52q",
+      "word": "in",
+      "trans": "在…… 内；在…… 中",
+      "phon": "/ɪn/",
+      "groupId": "mxk0z577aw83n"
+    },
+    {
+      "id": "mxk14w7u3iqyj",
+      "word": "box",
+      "trans": "盒子",
+      "phon": "/bɒks/",
+      "groupId": "mxk0z577aw83n"
+    },
+    {
+      "id": "mxk14w7u33z4u",
+      "word": "cap",
+      "trans": "帽子",
+      "phon": "/kæp/",
+      "groupId": "mxk0z577aw83n"
+    },
+    {
+      "id": "mxk14w7uetwze",
+      "word": "map",
+      "trans": "地图",
+      "phon": "/mæp/",
+      "groupId": "mxk0z577aw83n"
+    },
+    {
+      "id": "mxk14w7u3hcl4",
+      "word": "under",
+      "trans": "在（或到、通过）…… 下面",
+      "phon": "/'ʌndə(r)/",
+      "groupId": "mxk0z577aw83n"
+    },
+    {
+      "id": "mxk14w7ukaakr",
+      "word": "still",
+      "trans": "还是；仍然",
+      "phon": "/stɪl/",
+      "groupId": "mxk0z577aw83n"
+    },
+    {
+      "id": "mxk14w7uv1pfs",
+      "word": "put",
+      "trans": "放；安置",
+      "phon": "/pʊt/",
+      "groupId": "mxk0z577aw83n"
+    },
+    {
+      "id": "mxk15jalyiemz",
+      "word": "fifteen",
+      "trans": "十五",
+      "phon": "/ˌfɪf'tiːn/",
+      "groupId": "mxk0ztev6q01t"
+    },
+    {
+      "id": "mxk15jal30eam",
+      "word": "twelve",
+      "trans": "十二",
+      "phon": "/twelv/",
+      "groupId": "mxk0ztev6q01t"
+    },
+    {
+      "id": "mxk15jaldx0sv",
+      "word": "fourteen",
+      "trans": "十四",
+      "phon": "/ˌfɔː'tiːn/",
+      "groupId": "mxk0ztev6q01t"
+    },
+    {
+      "id": "mxk15jal4rk39",
+      "word": "thirteen",
+      "trans": "十三",
+      "phon": "/ˌθɜː'tiːn/",
+      "groupId": "mxk0ztev6q01t"
+    },
+    {
+      "id": "mxk15jalcs0gt",
+      "word": "eleven",
+      "trans": "十一",
+      "phon": "/ɪ'levn/",
+      "groupId": "mxk0ztev6q01t"
+    },
+    {
+      "id": "mxk15jalqi3m5",
+      "word": "twenty",
+      "trans": "二十",
+      "phon": "/'twenti/",
+      "groupId": "mxk0ztev6q01t"
+    },
+    {
+      "id": "mxk15jaltkkn3",
+      "word": "seventeen",
+      "trans": "十七",
+      "phon": "/ˌsevn'tiːn/",
+      "groupId": "mxk0ztev6q01t"
+    },
+    {
+      "id": "mxk15jalxsbfj",
+      "word": "sixteen",
+      "trans": "十六",
+      "phon": "/ˌsɪks'tiːn/",
+      "groupId": "mxk0ztev6q01t"
+    },
+    {
+      "id": "mxk15jal1ojth",
+      "word": "eighteen",
+      "trans": "十八",
+      "phon": "/ˌeɪ'tiːn/",
+      "groupId": "mxk0ztev6q01t"
+    },
+    {
+      "id": "mxk15jal0h8j8",
+      "word": "nineteen",
+      "trans": "十九",
+      "phon": "/ˌnaɪn'tiːn/",
+      "groupId": "mxk0ztev6q01t"
+    },
+    {
+      "id": "mxk15jal3wcxu",
+      "word": "piggy bank",
+      "trans": "猪形储钱罐",
+      "phon": "/'pɪɡi bæŋk/",
+      "groupId": "mxk0ztev6q01t"
+    },
+    {
+      "id": "mxk15jalqyq2c",
+      "word": "pay",
+      "trans": "付费",
+      "phon": "/peɪ/",
+      "groupId": "mxk0ztev6q01t"
+    },
+    {
+      "id": "mxk15jalaigsf",
+      "word": "back",
+      "trans": "回到原处",
+      "phon": "/bæk/",
+      "groupId": "mxk0ztev6q01t"
+    },
+    {
+      "id": "mxk1gblsql5eg",
+      "word": "What's your name?",
+      "trans": "你叫什么名字？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1gblsu3v6i",
+      "word": "My name's Amy Green.",
+      "trans": "我叫埃米・格林。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1gblsplq9l",
+      "word": "Where are you from?",
+      "trans": "你是哪里人？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1gblsvrvr1",
+      "word": "I'm from the UK.",
+      "trans": "我是英国人。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64mzgdu",
+      "word": "Let me help.",
+      "trans": "我来帮忙。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64spw4s",
+      "word": "After you!",
+      "trans": "您先请！",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64tqq0y",
+      "word": "You're welcome.",
+      "trans": "别客气。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64n44wi",
+      "word": "Who's that girl?",
+      "trans": "那个女孩是谁？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja641h2p4",
+      "word": "That's our new neighbour, Amy.",
+      "trans": "是我们的新邻居埃米。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja643kaoq",
+      "word": "Do you often say that to your mum?",
+      "trans": "你经常对妈妈那么说吗？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64mixcb",
+      "word": "Yes, I do.",
+      "trans": "是的。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64ibtml",
+      "word": "I often make her gifts.",
+      "trans": "我经常给她做礼物。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja6402xcs",
+      "word": "We express ourselves in many ways.",
+      "trans": "我们用很多种方式表达自己。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64z0jh6",
+      "word": "It has a long body and short legs.",
+      "trans": "它有长长的身体和短短的腿。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64apxv0",
+      "word": "Dogs are friendly.",
+      "trans": "狗是友善的。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64gfqo2",
+      "word": "Excuse me.",
+      "trans": "劳驾。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64u1u9c",
+      "word": "Can I use your eraser, please?",
+      "trans": "我能用一下你的橡皮吗？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64tokgo",
+      "word": "Sure. Here you are.",
+      "trans": "当然。给你。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja642539h",
+      "word": "No problem.",
+      "trans": "没问题。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64lyos7",
+      "word": "What are these?",
+      "trans": "这些是什么？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64lintz",
+      "word": "They're grapes.",
+      "trans": "是葡萄。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64wukbu",
+      "word": "What about this?",
+      "trans": "这个呢？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64mhsf4",
+      "word": "I'd like some bread and eggs, please.",
+      "trans": "我想吃点儿面包和鸡蛋。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64np1f7",
+      "word": "Have some milk too.",
+      "trans": "也喝点儿牛奶吧。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64q10uz",
+      "word": "Would you like some rice and meat?",
+      "trans": "要吃点儿米饭和肉吗？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64io36u",
+      "word": "Yes, please.",
+      "trans": "好的，谢谢。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64d96nd",
+      "word": "Eat some every day!",
+      "trans": "每天吃一些吧！",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64cxjt7",
+      "word": "Do you have old things?",
+      "trans": "你有旧东西吗？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64d4bav",
+      "word": "Yes, I do. I have some old books.",
+      "trans": "是的。我有些旧书。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64huray",
+      "word": "This boat is cool.",
+      "trans": "这只船很酷。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64ntrt3",
+      "word": "You can keep it.",
+      "trans": "你可以留着它。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja641hfj5",
+      "word": "Mum, where is my animal book?",
+      "trans": "妈妈，我的动物书在哪儿？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64nq3ak",
+      "word": "Is it on the shelf?",
+      "trans": "在架子上吗？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64oru1p",
+      "word": "No, it isn't.",
+      "trans": "不，不在。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64d0txa",
+      "word": "It's in the box.",
+      "trans": "它在盒子里。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64jnq1s",
+      "word": "How many books do we have?",
+      "trans": "我们有多少本书？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja6463p05",
+      "word": "We have fifteen books.",
+      "trans": "我们有十五本书。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja641rrel",
+      "word": "How many boxes do we need?",
+      "trans": "我们需要多少个箱子？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64rz7u9",
+      "word": "We need three boxes.",
+      "trans": "我们需要三个箱子。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64r3r2q",
+      "word": "How much is this bag?",
+      "trans": "这个包多少钱？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja641iy5t",
+      "word": "It's twenty yuan.",
+      "trans": "二十元。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja6402tn2",
+      "word": "Six yuan, or three for seventeen yuan.",
+      "trans": "六元，或者十七元三本。",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxk1ja64ix9gq",
+      "word": "How about three for sixteen yuan?",
+      "trans": "十六元三本行吗？",
+      "phon": "",
+      "groupId": "mxk16ejxj9b5f"
+    },
+    {
+      "id": "mxkacgl1gwe93",
+      "word": "name",
+      "trans": "名字",
+      "phon": "/neɪm/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1uum94",
+      "word": "nice",
+      "trans": "令人愉快的；友好的",
+      "phon": "/naɪs/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1az6wc",
+      "word": "ear",
+      "trans": "耳朵",
+      "phon": "/ɪə(r)/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1w3z8s",
+      "word": "hand",
+      "trans": "手",
+      "phon": "/hænd/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl11rdi5",
+      "word": "eye",
+      "trans": "眼睛",
+      "phon": "/aɪ/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1fqqwq",
+      "word": "mouth",
+      "trans": "嘴",
+      "phon": "/maʊθ/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1nsewu",
+      "word": "arm",
+      "trans": "胳膊",
+      "phon": "/ɑːm/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1pdrz4",
+      "word": "can",
+      "trans": "可以",
+      "phon": "/kən, kæn/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1zhir3",
+      "word": "share",
+      "trans": "分享",
+      "phon": "/ʃeə(r)/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl11xmmu",
+      "word": "smile",
+      "trans": "微笑；笑",
+      "phon": "/smaɪl/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1lzb38",
+      "word": "listen",
+      "trans": "听；倾听",
+      "phon": "/'lɪsn/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1woavp",
+      "word": "help",
+      "trans": "帮助",
+      "phon": "/help/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1j6avp",
+      "word": "say",
+      "trans": "说；讲",
+      "phon": "/seɪ/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl19r8js",
+      "word": "and",
+      "trans": "和；与",
+      "phon": "/ənd, ænd/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1wqlwf",
+      "word": "goodbye",
+      "trans": "再见",
+      "phon": "/ˌɡʊd'baɪ/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl13jvz9",
+      "word": "toy",
+      "trans": "玩具",
+      "phon": "/tɔɪ/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl133ohg",
+      "word": "friend",
+      "trans": "朋友",
+      "phon": "/frend/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1f0mtw",
+      "word": "good",
+      "trans": "好的",
+      "phon": "/ɡʊd/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1guj5u",
+      "word": "mum  （",
+      "trans": "口语）妈妈",
+      "phon": "/mʌm/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1y0qtt",
+      "word": "dad  （",
+      "trans": "口语）爸爸；爹爹",
+      "phon": "/dæd/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl18kid3",
+      "word": "grandma",
+      "trans": "奶奶；姥姥",
+      "phon": "/'ɡrænmaː/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1yolni",
+      "word": "grandpa",
+      "trans": "爷爷；姥爷",
+      "phon": "/'ɡrænpaː/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl12kad4",
+      "word": "grandfather  （",
+      "trans": "外）祖父；爷爷；姥爷；外公",
+      "phon": "/'ɡrɑːnfɑːðə(r)/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl11kvmz",
+      "word": "grandmother  （",
+      "trans": "外）祖母；奶奶；姥姥；外婆",
+      "phon": "/'ɡræn mʌðə(r)/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1x8xtl",
+      "word": "mother",
+      "trans": "母亲；妈妈",
+      "phon": "/'mʌðə(r)/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1zf8da",
+      "word": "father",
+      "trans": "父亲；爸爸",
+      "phon": "/'fɑːðə(r)/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl141x0v",
+      "word": "me",
+      "trans": "我",
+      "phon": "/miː/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1bq1f5",
+      "word": "sister",
+      "trans": "姐；妹",
+      "phon": "/'sɪstə(r)/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl198rur",
+      "word": "family",
+      "trans": "家；家庭",
+      "phon": "/'fæməli/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1sawp2",
+      "word": "have",
+      "trans": "有",
+      "phon": "/hæv/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1tlf3e",
+      "word": "big",
+      "trans": "大的",
+      "phon": "/bɪɡ/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1ngdfn",
+      "word": "cousin",
+      "trans": "堂（表）兄弟；堂（表）姐妹",
+      "phon": "/'kʌzn/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl14bcpz",
+      "word": "brother",
+      "trans": "哥；弟",
+      "phon": "/'brʌðə(r)/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1a5jy4",
+      "word": "baby",
+      "trans": "婴儿",
+      "phon": "/'beɪbi/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1plgd3",
+      "word": "uncle",
+      "trans": "伯父；叔父；舅父；姑父；姨父",
+      "phon": "/'ʌŋkl/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl1mf0xe",
+      "word": "aunt",
+      "trans": "伯母；婶母；舅母；姑母；姨母",
+      "phon": "/ɑːnt/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl12rvit",
+      "word": "some",
+      "trans": "一些",
+      "phon": "/səm, sʌm/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkacgl11a2su",
+      "word": "small",
+      "trans": "小的",
+      "phon": "/smɔːl/",
+      "groupId": "mxkadioq4tlxk"
+    },
+    {
+      "id": "mxkag49a7q7ah",
+      "word": "like",
+      "trans": "喜欢",
+      "phon": "/laɪk/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49ae6rkz",
+      "word": "dog",
+      "trans": "狗",
+      "phon": "/dɒɡ/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49ahabb0",
+      "word": "pet",
+      "trans": "宠物",
+      "phon": "/pet/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49aze25a",
+      "word": "cat",
+      "trans": "猫",
+      "phon": "/kæt/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49adfm5x",
+      "word": "fish",
+      "trans": "鱼；鱼肉",
+      "phon": "/fɪʃ/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49a6u31i",
+      "word": "bird",
+      "trans": "鸟",
+      "phon": "/bɜːd/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49ayzg3p",
+      "word": "rabbit",
+      "trans": "兔",
+      "phon": "/'ræbɪt/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49apwynw",
+      "word": "go",
+      "trans": "去；走",
+      "phon": "/ɡəʊ/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49ahkemp",
+      "word": "zoo",
+      "trans": "动物园",
+      "phon": "/zuː/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49axhcow",
+      "word": "fox",
+      "trans": "狐狸",
+      "phon": "/fɒks/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49a3p8tn",
+      "word": "Miss  （",
+      "trans": "学生对女教师的称呼）老师；女士",
+      "phon": "/mɪs/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49a6vs2n",
+      "word": "panda",
+      "trans": "大熊猫",
+      "phon": "/'pændə/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49ag19yl",
+      "word": "red  panda",
+      "trans": "小熊猫",
+      "phon": "/red/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49azo33w",
+      "word": "cute",
+      "trans": "可爱的",
+      "phon": "/kjuːt/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49aomak3",
+      "word": "monkey",
+      "trans": "猴子",
+      "phon": "/'mʌŋki/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49a5dk5z",
+      "word": "tiger",
+      "trans": "老虎",
+      "phon": "/'taɪɡə(r)/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49af3c59",
+      "word": "elephant",
+      "trans": "大象",
+      "phon": "/'elɪfənt/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49a0wbvu",
+      "word": "lion",
+      "trans": "狮；狮子",
+      "phon": "/'laɪən/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49aiu725",
+      "word": "animal",
+      "trans": "动物",
+      "phon": "/'ænɪml/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49aligzq",
+      "word": "giraffe",
+      "trans": "长颈鹿",
+      "phon": "/dʒə'rɑːf/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49a3cukt",
+      "word": "tall",
+      "trans": "高的",
+      "phon": "/tɔːl/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkag49asfja0",
+      "word": "fast",
+      "trans": "快的",
+      "phon": "/fɑːst/",
+      "groupId": "mxkadmnzxjhaq"
+    },
+    {
+      "id": "mxkagr9wbaht2",
+      "word": "apple",
+      "trans": "苹果",
+      "phon": "/'æpl/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9w0oti6",
+      "word": "banana",
+      "trans": "香蕉",
+      "phon": "/bə'nɑːnə/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9w6r8aj",
+      "word": "farm",
+      "trans": "农场",
+      "phon": "/fɑːm/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9wbzzvs",
+      "word": "air",
+      "trans": "空气",
+      "phon": "/eə(r)/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9w3u22q",
+      "word": "orange",
+      "trans": "橙子；柑橘",
+      "phon": "/'ɒrɪndʒ/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9wbfbuf",
+      "word": "grape",
+      "trans": "葡萄",
+      "phon": "/ɡreɪp/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9wenap6",
+      "word": "school",
+      "trans": "学校",
+      "phon": "/skuːl/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9wyih6x",
+      "word": "garden",
+      "trans": "花园",
+      "phon": "/'ɡɑːdn/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9w6p0db",
+      "word": "need",
+      "trans": "需要",
+      "phon": "/niːd/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9w1zrr6",
+      "word": "water",
+      "trans": "给…… 浇水；水",
+      "phon": "/'wɔːtə(r)/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9wrmwhw",
+      "word": "flower",
+      "trans": "花；花朵",
+      "phon": "/'flaʊə(r)/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9ww54rg",
+      "word": "grass",
+      "trans": "草；草地",
+      "phon": "/ɡrɑːs/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9wa5cfc",
+      "word": "plant",
+      "trans": "种植；植物",
+      "phon": "/plɑːnt/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9wo5xmd",
+      "word": "new",
+      "trans": "新的",
+      "phon": "/njuː/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9wyn52r",
+      "word": "tree",
+      "trans": "树",
+      "phon": "/triː/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9w44ad3",
+      "word": "sun",
+      "trans": "阳光；太阳",
+      "phon": "/sʌn/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9w8qx1w",
+      "word": "give",
+      "trans": "给",
+      "phon": "/ɡɪv/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9wzyp3m",
+      "word": "us",
+      "trans": "我们",
+      "phon": "/ʌs/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkagr9wvklxv",
+      "word": "them",
+      "trans": "它们；他们；她们",
+      "phon": "/ðəm, ðem/",
+      "groupId": "mxkadp0eqxzxa"
+    },
+    {
+      "id": "mxkahh9ijhlkr",
+      "word": "colour",
+      "trans": "颜色",
+      "phon": "/'kʌlə(r)/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkahh9icoi37",
+      "word": "green",
+      "trans": "绿色；绿色的",
+      "phon": "/ɡriːn/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkahh9iw0xrw",
+      "word": "red",
+      "trans": "红色；红色的",
+      "phon": "/red/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkahh9ilpcj1",
+      "word": "blue",
+      "trans": "蓝色；蓝色的",
+      "phon": "/bluː/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkahh9ioe9w4",
+      "word": "make",
+      "trans": "使出现；做",
+      "phon": "/meɪk/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkahh9ilonpm",
+      "word": "purple",
+      "trans": "紫色；紫色的",
+      "phon": "/'pɜːpl/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkahh9ic38od",
+      "word": "brown",
+      "trans": "棕色；棕色的",
+      "phon": "/braʊn/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkahh9id3uc0",
+      "word": "bear",
+      "trans": "熊",
+      "phon": "/beə(r)/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkahh9iw8odq",
+      "word": "yellow",
+      "trans": "黄色；黄色的",
+      "phon": "/'jeləʊ/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkahh9i0azr3",
+      "word": "duck",
+      "trans": "鸭",
+      "phon": "/dʌk/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkahh9if4fv2",
+      "word": "sea",
+      "trans": "海；海洋",
+      "phon": "/siː/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkahh9ikez72",
+      "word": "pink",
+      "trans": "粉色；粉色的",
+      "phon": "/pɪŋk/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkahh9iwris0",
+      "word": "draw",
+      "trans": "画",
+      "phon": "/drɔː/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkahh9i4zw8x",
+      "word": "white",
+      "trans": "白色；白色的",
+      "phon": "/waɪt/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkahh9is0tys",
+      "word": "black",
+      "trans": "黑色；黑色的",
+      "phon": "/blæk/",
+      "groupId": "mxkadrfjmc090"
+    },
+    {
+      "id": "mxkak2xrsn7a2",
+      "word": "old  （",
+      "trans": "多少）岁；年纪；旧的",
+      "phon": "/əʊld/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xrrdeai",
+      "word": "five",
+      "trans": "五",
+      "phon": "/faɪv/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xrqcqlq",
+      "word": "year",
+      "trans": "年纪；年",
+      "phon": "/jɪə(r)/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xrtu8to",
+      "word": "one",
+      "trans": "一",
+      "phon": "/wʌn/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xrqqtox",
+      "word": "two",
+      "trans": "二",
+      "phon": "/tuː/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xrabt3h",
+      "word": "three",
+      "trans": "三",
+      "phon": "/θriː/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xrcedwz",
+      "word": "four",
+      "trans": "四",
+      "phon": "/fɔː(r)/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xr23rbb",
+      "word": "ten",
+      "trans": "十",
+      "phon": "/ten/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xr8gxy8",
+      "word": "six",
+      "trans": "六",
+      "phon": "/sɪks/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xrbbgrs",
+      "word": "seven",
+      "trans": "七",
+      "phon": "/'sevn/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xri6c6d",
+      "word": "eight",
+      "trans": "八",
+      "phon": "/eɪt/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xr6qzfx",
+      "word": "nine",
+      "trans": "九",
+      "phon": "/naɪn/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xr6r8q8",
+      "word": "o'clock  （",
+      "trans": "表示整点）…… 点钟",
+      "phon": "/ə'klɒk/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xrkiem1",
+      "word": "cut",
+      "trans": "切块",
+      "phon": "/kʌt/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xrsfu7z",
+      "word": "eat",
+      "trans": "吃",
+      "phon": "/iːt/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkak2xrpfwlx",
+      "word": "cake",
+      "trans": "蛋糕",
+      "phon": "/keɪk/",
+      "groupId": "mxkadtn20k5pw"
+    },
+    {
+      "id": "mxkam0rkw8dcd",
+      "word": "Hello! I'm Mike Black.",
+      "trans": "你好！我是迈克・布莱克。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkv2gdx",
+      "word": "Hi! My name is Wu Binbin.",
+      "trans": "嗨！我叫吴斌斌。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rk26679",
+      "word": "Nice to meet you.",
+      "trans": "见到你很高兴。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkwh7yr",
+      "word": "Nice to meet you too.",
+      "trans": "见到你（我）也很高兴。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkupdfa",
+      "word": "Oh no!",
+      "trans": "噢，不！",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkqrxl2",
+      "word": "It's OK, Chen Jie.",
+      "trans": "没关系，陈杰。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rk7b8xl",
+      "word": "Hey, Sarah! We can share.",
+      "trans": "嘿，萨拉！我们可以分享。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkoqthi",
+      "word": "Thanks, Sarah.",
+      "trans": "谢谢你，陈杰。",
+      "phon": "/ Thank you, Chen Jie.谢谢，萨拉。/",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rktoae0",
+      "word": "I listen with care.",
+      "trans": "我倾听。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rk0c9zz",
+      "word": "I am nice to my friends.",
+      "trans": "我对我的朋友们很好。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkvkgnh",
+      "word": "This is my grandma.",
+      "trans": "这是我的奶奶。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkzouui",
+      "word": "Look! This is my family.",
+      "trans": "看！这是我的家庭。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkl5c3y",
+      "word": "Is that your brother?",
+      "trans": "那是你弟弟吗？",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkm6oa3",
+      "word": "Yes, it is.",
+      "trans": "对，是的。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkxilfe",
+      "word": "Families are different, but family love is the same.",
+      "trans": "家庭之间是不同的，但家人之爱是相同的。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkljcii",
+      "word": "Good morning, Mike!",
+      "trans": "早上好，迈克！",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rk8h19h",
+      "word": "Good morning! Come in.",
+      "trans": "早上好！进来吧。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkdktsh",
+      "word": "Do you have a pet?",
+      "trans": "你有宠物吗？",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rk1i61x",
+      "word": "No, I don't.",
+      "trans": "不，我没有。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkebh1m",
+      "word": "Yes, I do. I have a cat.",
+      "trans": "是的，我有。我有一只猫。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkfdq54",
+      "word": "Let's go to the zoo!",
+      "trans": "我们一起去动物园吧！",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkdmifx",
+      "word": "Great!",
+      "trans": "太好了！",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkjno9p",
+      "word": "What's this?",
+      "trans": "这是什么？",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkkzaxq",
+      "word": "It's a fox.",
+      "trans": "是只狐狸。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rko16qv",
+      "word": "Miss White, what's that?",
+      "trans": "怀特老师，那是什么？",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rko4v5b",
+      "word": "It's a red panda.",
+      "trans": "是只小熊猫。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rk4aixk",
+      "word": "Mike, do you like apples?",
+      "trans": "迈克，你喜欢苹果吗？",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rk3ibr6",
+      "word": "Yes, I do. And you?",
+      "trans": "是的，我喜欢。你呢？",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkoqa1o",
+      "word": "Do you like the farm?",
+      "trans": "你们喜欢农场吗？",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkaqdxi",
+      "word": "I like fresh air.",
+      "trans": "我喜欢新鲜的空气。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rk2kc0x",
+      "word": "We can plant new trees.",
+      "trans": "我们可以新种些树。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rk5eeif",
+      "word": "They help plants grow.",
+      "trans": "它们帮助植物生长。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkx6ivv",
+      "word": "Plants can give us many things.",
+      "trans": "植物可以给予我们很多东西。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkeksb7",
+      "word": "What colour is it?",
+      "trans": "它是什么颜色？",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkfm48v",
+      "word": "It's orange.",
+      "trans": "它是橙红色。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkhrhi2",
+      "word": "Red and blue make purple.",
+      "trans": "红色加蓝色是紫色。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkyoa97",
+      "word": "What colours do you like?",
+      "trans": "你喜欢什么颜色？",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkx63rc",
+      "word": "I like red and pink.",
+      "trans": "我喜欢红色和粉色。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkdqm6j",
+      "word": "Let's draw some purple and brown birds.",
+      "trans": "我们一起画一些紫色和棕色的鸟吧。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkb13sn",
+      "word": "Use again!",
+      "trans": "再次利用！",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rklqucm",
+      "word": "Be careful!",
+      "trans": "小心！",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkdsgv7",
+      "word": "How old are you?",
+      "trans": "你几岁了？",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkexv1k",
+      "word": "I'm five years old.",
+      "trans": "我五岁了。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkf8lzy",
+      "word": "Me too.",
+      "trans": "我也是。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rk6pboa",
+      "word": "How many apples?",
+      "trans": "几个苹果？",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkzu20p",
+      "word": "Two.",
+      "trans": "两个。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rk02d3e",
+      "word": "Great! Let's go to the shop!",
+      "trans": "好极了！我们一起去商店吧！",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkz32sy",
+      "word": "That's ten yuan, please.（",
+      "trans": "共）十元，谢谢。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkaxol8",
+      "word": "Here you are.",
+      "trans": "给您。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rk6xck2",
+      "word": "It's seven o'clock. Hurry!",
+      "trans": "七点了。快点！",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkwo4as",
+      "word": "Happy birthday!",
+      "trans": "生日快乐！",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    },
+    {
+      "id": "mxkam0rkjle6k",
+      "word": "Oh, one more cut for the dog.",
+      "trans": "噢，再切一块给小狗。",
+      "phon": "",
+      "groupId": "mxkaemdyi941z"
+    }
+  ]
+}
