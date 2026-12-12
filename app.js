@@ -1319,6 +1319,9 @@ function setGhStatus(state, text) {
   if (!ghConfigured()) { el.hidden = true; return; }
   el.hidden = false;
   el.className = 'fs-float gh-float';
+  if (!ghCfg.token && state !== 'pushing' && state !== 'pulling') {
+    el.textContent = '☁️ 只读（未填令牌）'; return;
+  }
   if (state === 'pushing') { el.textContent = '☁️ 推送中…'; el.classList.add('wait'); return; }
   if (state === 'pulling') { el.textContent = '☁️ 拉取中…'; el.classList.add('wait'); return; }
   if (state === 'error') { el.textContent = '☁️ ' + (text || '同步失败'); el.classList.add('err'); return; }
@@ -1433,6 +1436,7 @@ async function ghPull(silent) {
 /* ---------- 推送 ---------- */
 async function ghPush() {
   if (!ghConfigured() || ghBusy) return;
+  if (!ghCfg.token) { setGhStatus(); return; } // 未填令牌：只读模式，改动仅保存在本机
   ghBusy = true; setGhStatus('pushing');
   try {
     const body = JSON.stringify({ version: 2, savedAt: new Date().toISOString(), categories, groups, words }, null, 2);
@@ -1467,7 +1471,7 @@ async function ghPush() {
 }
 
 const scheduleGhPush = (delay) => {
-  if (!ghConfigured()) return;
+  if (!ghConfigured() || !ghCfg.token) return; // 未填令牌不推送，避免报错
   clearTimeout(ghTimer);
   ghTimer = setTimeout(ghPush, delay === 0 ? 0 : 3000);
 };
