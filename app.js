@@ -127,56 +127,30 @@ function pickVoice() {
 
 let speakTimer = null;
 function speak(text) {
-  if (!('speechSynthesis' in window)) {
-    toast('当前浏览器不支持语音朗读', 'err');
-    return;
-  }
+  if (!('speechSynthesis' in window)) return;
   
   const clean = String(text).replace(/[*＊]/g, ' ').replace(/\s+/g, ' ').trim();
   if (!clean) return;
 
-  speechSynthesis.cancel();
-  clearTimeout(speakTimer);
+  // iOS 16 必须强制同步执行
+  const u = new SpeechSynthesisUtterance(clean);
+  const v = pickVoice();
+  if (v) {
+    u.voice = v;
+    u.lang = v.lang;
+  } else {
+    u.lang = 'en-US';
+  }
+  u.rate = settings.rate || 0.9;
+  u.volume = 1.0;
 
-  speakTimer = setTimeout(() => {
-    const times = Math.max(1, Number(settings.repeat) || 1);
-    let i = 0;
-    
-    const sayOnce = () => {
-      const u = new SpeechSynthesisUtterance(clean);
-      const v = pickVoice();
-      if (v) {
-        u.voice = v;
-        u.lang = v.lang;
-      } else {
-        u.lang = 'en-US';
-      }
-      
-      u.rate = settings.rate || 0.9;
-      u.volume = 1.0;
-      
-      if (speechSynthesis.paused) {
-        speechSynthesis.resume();
-      }
-      
-      u.onend = () => { 
-        i++; 
-        if (i < times) setTimeout(sayOnce, 250); 
-      };
-      
-      u.onerror = (e) => {
-        if (e.error === 'interrupted' || e.error === 'canceled') return;
-        console.warn('朗读失败:', e.error);
-        if (e.error === 'not-allowed') {
-          toast('浏览器拦截了自动播放，请先手动点一下屏幕', 'err');
-        }
-      };
-      
-      speechSynthesis.speak(u);
-    };
-    
-    sayOnce();
-  }, 150);
+  // 如果引擎卡在暂停，唤醒它
+  if (speechSynthesis.paused) {
+    speechSynthesis.resume();
+  }
+
+  // 直接读！不要 setTimeout，也不要 cancel()
+  speechSynthesis.speak(u);
 }
 
 /* ================================================================
