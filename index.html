@@ -17,7 +17,6 @@
       <button class="tab" data-tab="practice">开始练习</button>
       <button class="tab" data-tab="settings">设置</button>
     </nav>
-    <!-- 暗黑模式切换按钮 -->
     <button id="btn-theme-toggle" class="btn ghost icon-btn" title="切换深色/浅色模式" style="border-radius: 50%; width: 40px; height: 40px; padding: 0; font-size: 1.2rem;">
       🌙
     </button>
@@ -105,12 +104,16 @@
       <div class="card center">
         <h2>准备练习</h2>
         <p class="big-num" id="start-count">0</p>
-        <p class="hint">个单词待练习</p>
+<p class="hint" id="start-hint">个单词待练习</p>
         
         <div class="start-options">
-          <div class="opt-item">
-            <label for="start-group">选择分组</label>
-            <select id="start-group" class="inp"></select>
+          <div class="opt-item" style="flex:1 1 100%; min-width:100%;">
+            <label>选择分组（可多选）</label>
+            <div id="start-group-picker" class="group-picker"></div>
+            <div class="row" style="margin-top:8px; gap:8px;">
+              <button id="btn-start-group-all" class="btn small ghost" type="button">全选</button>
+              <button id="btn-start-group-none" class="btn small ghost" type="button">清空</button>
+            </div>
           </div>
           <div class="opt-item">
             <label for="start-difficulty">提示级别</label>
@@ -148,9 +151,7 @@
         <div id="q-phon" class="q-phon"></div>
         <div id="q-trans" class="q-trans"></div>
         <div id="blank-area" class="blank-area"></div>
-        <p id="q-hint" class="msg center" hidden></p>
-        <div class="row center-row">
-          <button id="btn-hint" class="btn ghost">💡 提示</button>
+        <div class="row center-row" style="margin-top:16px;">
           <button id="btn-skip" class="btn ghost">跳过</button>
           <button id="btn-reveal" class="btn ghost">不会，看答案</button>
         </div>
@@ -179,7 +180,7 @@
         <p class="hint" id="end-detail"></p>
         <div id="end-wrong" class="end-wrong"></div>
         <div class="row center-row">
-          <button id="btn-retry-wrong" class="btn" hidden>再练错词</button>
+          <button id="btn-retry-wrong" class="btn" hidden>再练本轮错词</button>
           <button id="btn-back-start" class="btn primary">返回</button>
         </div>
       </div>
@@ -259,7 +260,6 @@
 
 <footer class="footer">单词保存在浏览器（localStorage）并自动同步至 GitHub。清除浏览器数据会丢失本地副本，建议定期导出 CSV 备份。</footer>
 
-<!-- 悬浮同步状态气泡（仅保留云端） -->
 <div id="gh-status" class="fs-float gh-float" hidden>☁️ 未同步</div>
 
 <script src="app.js"></script>

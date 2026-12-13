@@ -376,3 +376,41 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary)
 [data-theme="dark"] .import-errors { background: #7f1d1d; border-color: #991b1b; }
 [data-theme="dark"] .fs-banner { background: #451a03; border-color: #78350f; color: #fcd34d; }
 [data-theme="dark"] .tab.active { background: var(--bg-input); color: #818cf8; }
+
+
+/* ================================================================
+ * 练习分组多选选择器（新增）
+ * ================================================================ */
+.group-picker { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 12px; 
+  max-height: 340px; 
+  overflow-y: auto; 
+  padding: 12px; 
+  background: var(--bg-input); 
+  border-radius: 14px; 
+  border: 1px solid var(--border-color); 
+}
+.gp-cat { display: flex; flex-direction: column; gap: 8px; }
+.gp-cat-title { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+.gp-cat-head { display: flex; flex-wrap: wrap; gap: 8px; }
+.gp-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.gp-chip { 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 6px; 
+  padding: 6px 12px; 
+  border-radius: 999px; 
+  background: var(--bg-card); 
+  border: 1.5px solid var(--border-color); 
+  font-size: 0.85rem; 
+  color: var(--text-muted); 
+  cursor: pointer; 
+  transition: var(--transition); 
+}
+.gp-chip:hover { border-color: var(--primary); color: var(--text-main); }
+.gp-chip.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary); font-weight: 500; }
+.gp-chip input { display: none; }
+[data-theme="dark"] .gp-chip { background: var(--bg-card); }
+[data-theme="dark"] .gp-chip.active { background: var(--primary-light); color: #c7d2fe; }

@@ -48,7 +48,6 @@ let selected = new Set();
 let collapsedCats = new Set(loadJSON(COLLAPSED_KEY, []));
 let dragGroupId = null;
 
-// 移除了 scheduleFileSync() 调用
 const saveWords = () => { saveJSON(WORDS_KEY, words); scheduleGhPush(); };
 const saveGroups = () => { saveJSON(GROUPS_KEY, groups); scheduleGhPush(); };
 const saveCategories = () => { saveJSON(CATEGORIES_KEY, categories); scheduleGhPush(); };
@@ -187,13 +186,12 @@ function ensureCategory(name) {
   return c.id;
 }
 
-/* 辅助：为分类生成固定颜色的标识，让词表更好看 */
 const badgeColors = ['#e0e7ff','#fce7f3','#d1fae5','#fef3c7','#e0f2fe','#f3e8ff'];
 const badgeTextColors = ['#4f46e5','#db2777','#059669','#d97706','#0284c7','#9333ea'];
 function applyBadgeColor(el, catName) {
   if (!catName) return;
   let hash = 0;
-  for (let i=0; i<catName.length; i++) hash = catName.charCodeAt(i) + ((hash << 5) - hash);
+  for (let i = 0; i < catName.length; i++) hash = catName.charCodeAt(i) + ((hash << 5) - hash);
   const idx = Math.abs(hash) % badgeColors.length;
   el.style.backgroundColor = badgeColors[idx];
   el.style.color = badgeTextColors[idx];
@@ -344,6 +342,22 @@ function filterByGroup(list, val) {
   return list;
 }
 
+/* 按多个分组标识过滤：sel 为 Set，元素可为 'grp:xxx'、'cat:xxx'、'__none__' */
+function filterByGroupSelection(list, sel) {
+  if (!sel || !sel.size) return list;
+  const gids = new Set();
+  let includeNone = false;
+  sel.forEach(v => {
+    if (v === '__none__') { includeNone = true; return; }
+    if (v.indexOf('grp:') === 0) gids.add(v.slice(4));
+    else if (v.indexOf('cat:') === 0) {
+      const catId = v.slice(4);
+      groups.filter(g => g.cat === catId).forEach(g => gids.add(g.id));
+    }
+  });
+  return list.filter(w => (w.groupId && gids.has(w.groupId)) || (!w.groupId && includeNone));
+}
+
 function fillGroupSelect(sel, withAll) {
   const cur = sel.value;
   sel.innerHTML = '';
@@ -368,8 +382,8 @@ function fillGroupSelect(sel, withAll) {
 }
 function renderGroupSelects() {
   fillGroupSelect($('#group-filter'), true);
-  fillGroupSelect($('#start-group'), true);
   fillSelTarget();
+  renderStartGroupPicker();
 }
 function fillSelTarget() {
   const sel = $('#sel-group-target'); const cur = sel.value; sel.innerHTML = '';
@@ -397,6 +411,141 @@ function fillNewGroupCat() {
   categories.forEach(c => { const o = document.createElement('option'); o.value = c.id; o.textContent = c.name; sel.appendChild(o); });
   if (Array.from(sel.options).some(o => o.value === cur)) sel.value = cur;
 }
+
+/* ---------- 练习分组多选 ---------- */
+let startGroupSel = new Set();
+
+function renderStartGroupPicker() {
+  const box = $('#start-group-picker');
+  if (!box) return;
+  box.innerHTML = '';
+  const byName = (a, b) => a.name.localeCompare(b.name, 'zh');
+  const makeChip = (value, label, count) => {
+    const chip = document.createElement('label');
+    chip.className = 'gp-chip' + (startGroupSel.has(value) ? ' active' : '');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = startGroupSel.has(value);
+    cb.addEventListener('change', () => {
+      if (cb.checked) startGroupSel.add(value); else startGroupSel.delete(value);
+      chip.classList.toggle('active', cb.checked);
+      updateStartPool();
+    });
+    const span = document.createElement('span');
+    span.textContent = label + (count !== undefined ? '（' + count + '）' : '');
+    chip.append(cb, span);
+    return chip;
+  };
+
+  // 未分组
+  const noneCount = words.filter(w => !w.groupId).length;
+  if (noneCount || !categories.length) {
+    box.appendChild(makeChip('__none__', '未分组', noneCount));
+  }
+
+  categories.forEach(c => {
+    const gs = groups.filter(g => g.cat === c.id).sort(byName);
+    if (!gs.length) return;
+    const group = document.createElement('div');
+    group.className = 'gp-cat';
+    const title = document.createElement('div');
+    title.className = 'gp-cat-title';
+    title.textContent = c.name;
+    group.appendChild(title);
+
+    const gids = new Set(gs.map(g => g.id));
+    const catCount = words.filter(w => gids.has(w.groupId)).length;
+    const catRow = document.createElement('div');
+    catRow.className = 'gp-cat-head';
+    catRow.appendChild(makeChip('cat:' + c.id, '全选本类', catCount));
+    group.appendChild(catRow);
+
+    const list = document.createElement('div');
+    list.className = 'gp-list';
+    gs.forEach(g => {
+      const cnt = words.filter(w => w.groupId === g.id).length;
+      list.appendChild(makeChip('grp:' + g.id, g.name, cnt));
+    });
+    group.appendChild(list);
+    box.appendChild(group);
+  });
+
+  const orphan = groups.filter(g => !g.cat || !getCategory(g.cat)).sort(byName);
+  if (orphan.length) {
+    const group = document.createElement('div');
+    group.className = 'gp-cat';
+    const title = document.createElement('div');
+    title.className = 'gp-cat-title';
+    title.textContent = '未分类分组';
+    group.appendChild(title);
+    const list = document.createElement('div');
+    list.className = 'gp-list';
+    orphan.forEach(g => {
+      const cnt = words.filter(w => w.groupId === g.id).length;
+      list.appendChild(makeChip('grp:' + g.id, g.name, cnt));
+    });
+    group.appendChild(list);
+    box.appendChild(group);
+  }
+}
+
+function currentStartPool() {
+  // 如果用户什么都没选，直接返回 0 个单词
+  if (startGroupSel.size === 0) return [];
+  
+  // 否则按用户的选择过滤
+  return filterByGroupSelection(words, startGroupSel);
+}
+
+function updateStartPool() {
+  const pool = currentStartPool();
+  const el = $('#start-count');
+  if (el) el.textContent = pool.length;
+  
+  const btn = $('#btn-start');
+  if (btn) btn.disabled = pool.length === 0;
+  
+  const empty = $('#start-empty');
+  if (empty) {
+    empty.hidden = pool.length > 0;
+    if (startGroupSel.size === 0) {
+  empty.textContent = '当前没有勾选任何分组，请在上面勾选后才能开始练习。';
+} else {
+  empty.textContent = words.length ? '所选分组下没有单词，换一组试试。' : '词库是空的，请先到「单词库」导入单词。';
+}
+  }
+
+  // 动态更新提示语
+  const hintEl = $('#start-hint');
+  if (hintEl) {
+    if (startGroupSel.size === 0) {
+      hintEl.textContent = '未限制分组，当前为全部单词';
+    } else {
+      hintEl.textContent = `已选择 ${startGroupSel.size} 个分组（含单元/分类）`;
+    }
+  }
+}
+
+/* 分组多选快捷按钮 */
+document.addEventListener('click', e => {
+  if (e.target && e.target.id === 'btn-start-group-all') {
+    startGroupSel.clear();
+    const byName = (a, b) => a.name.localeCompare(b.name, 'zh');
+    if (words.some(w => !w.groupId)) startGroupSel.add('__none__');
+    categories.forEach(c => {
+      if (groups.some(g => g.cat === c.id)) startGroupSel.add('cat:' + c.id);
+    });
+    groups.filter(g => !g.cat || !getCategory(g.cat)).forEach(g => startGroupSel.add('grp:' + g.id));
+    // 全选时直接显示全部单词，等价于无筛选
+    renderStartGroupPicker();
+    updateStartPool();
+  }
+  if (e.target && e.target.id === 'btn-start-group-none') {
+    startGroupSel.clear();
+    renderStartGroupPicker();
+    updateStartPool();
+  }
+});
 
 function visibleWords() {
   const q = ($('#search-box').value || '').trim().toLowerCase();
@@ -697,7 +846,6 @@ $('#group-filter-search').addEventListener('input', e => {
     }
   });
 });
-$('#start-group').addEventListener('change', renderStart);
 
 $('#btn-add-category').addEventListener('click', () => {
   const el = $('#new-category-name');
@@ -755,15 +903,9 @@ function showPracticeView(name) {
 
 function renderStart() {
   renderGroupSelects();
-  const pool = filterByGroup(words, $('#start-group').value);
-  $('#start-count').textContent = pool.length;
-  $('#btn-start').disabled = pool.length === 0;
-  $('#start-empty').hidden = pool.length > 0;
-  $('#start-empty').textContent = words.length ? '该分组下没有单词，换个分组试试。' : '词库是空的，请先到「单词库」导入单词。';
-  $('#start-difficulty').value = settings.difficulty;
-  const sg = $('#start-group');
-  const opt = sg.options[sg.selectedIndex];
-  $('#start-group').title = opt ? opt.textContent : '';
+  updateStartPool();
+  const sd = $('#start-difficulty');
+  if (sd) sd.value = settings.difficulty;
 }
 
 function blankCount(len, difficulty) {
@@ -783,14 +925,13 @@ function startPractice(pool, opts) {
   opts = opts || {};
   let queue = opts.shuffle === false ? pool.slice() : shuffle(pool);
   if (!queue.length) return;
-  const sg = $('#start-group');
   session = {
     queue, index: 0,
     correct: 0,
     wrong: 0,
     wrongWords: [],
     current: null,
-    groupLabel: sg.options[sg.selectedIndex] ? sg.options[sg.selectedIndex].textContent : '',
+    groupLabel: opts.label || '',
     totalOriginal: queue.length,
     loop: !!opts.loop,
     difficulty: opts.difficulty || settings.difficulty,
@@ -819,10 +960,9 @@ function renderQuestion() {
 
   const card = $('#question-card');
   card.classList.remove('correct-flash', 'wrong-flash');
-  void card.offsetWidth; // 强制重绘以重启动画
+  void card.offsetWidth;
 
   const area = $('#blank-area'); area.innerHTML = '';
-  const hint = $('#q-hint'); hint.hidden = true; hint.textContent = '';
   const isPhrase = /\s/.test(w.word);
   const diff = session.difficulty;
 
@@ -833,15 +973,15 @@ function renderQuestion() {
       const clean = tok.replace(/[^\w\s]/g, '').toLowerCase();
       if (!PROPER_NOUNS.has(clean)) candidates.push(i);
     });
-    const blankIdx = candidates.length > 0 
+    const blankIdx = candidates.length > 0
       ? candidates[Math.floor(Math.random() * candidates.length)]
       : Math.floor(Math.random() * tokens.length);
-      
+
     const targetWord = tokens[blankIdx];
-    
+
     session.current = {
       word: w, mode: 'phrase', idxs: [blankIdx], targets: [targetWord],
-      attempts: 0, inputs: [], done: false, hintLevel: 0, isPhrase: true
+      attempts: 0, inputs: [], done: false, isPhrase: true
     };
 
     tokens.forEach((tok, i) => {
@@ -860,15 +1000,11 @@ function renderQuestion() {
       } else {
         const span = document.createElement('span');
         span.className = 'pword';
-        if (PROPER_NOUNS.has(tok.replace(/[^\w\s]/g, '').toLowerCase())) {
-          span.style.color = '#9ca3af';
-        }
+        if (PROPER_NOUNS.has(tok.replace(/[^\w\s]/g, '').toLowerCase())) span.style.color = '#9ca3af';
         span.textContent = tok;
         area.appendChild(span);
       }
     });
-    hint.hidden = false;
-    hint.textContent = '短语题：补全挖空的单词，按回车判定';
 
   } else if (diff === 'none') {
     const inp = document.createElement('input');
@@ -877,7 +1013,7 @@ function renderQuestion() {
     inp.placeholder = '输入单词';
     session.current = {
       word: w, mode: 'whole', idxs: [], targets: [w.word],
-      attempts: 0, inputs: [inp], done: false, hintLevel: 0
+      attempts: 0, inputs: [inp], done: false
     };
     inp.addEventListener('keydown', e => {
       if (e.key === 'Enter') { e.preventDefault(); checkAnswer(); }
@@ -893,23 +1029,23 @@ function renderQuestion() {
     const n = Math.min(blankCount(letters.length, diff), Math.max(1, filtered.length));
     const idxs = shuffle(filtered.length >= n ? filtered : candidates).slice(0, n).sort((a, b) => a - b);
     const blankSet = new Set(idxs);
-    
+
     session.current = {
       word: w, mode: 'letters', idxs, targets: idxs.map(i => w.word[i]),
-      attempts: 0, inputs: [], done: false, hintLevel: 0
+      attempts: 0, inputs: [], done: false
     };
 
     letters.forEach((ch, i) => {
       if (blankSet.has(i)) {
         const inp = document.createElement('input');
         inp.className = 'blank'; inp.autocomplete = 'off'; inp.spellcheck = false;
-        inp.addEventListener('input', () => { 
-          inp.classList.remove('wrong'); 
-          if (inp.value.length >= 1) { 
-            const pos = session.current.inputs.indexOf(inp); 
-            if (pos < session.current.inputs.length - 1) session.current.inputs[pos + 1].focus(); 
-          } 
-          if (session.current.inputs.every(x => x.value.length >= 1)) setTimeout(checkAnswer, 120); 
+        inp.addEventListener('input', () => {
+          inp.classList.remove('wrong');
+          if (inp.value.length >= 1) {
+            const pos = session.current.inputs.indexOf(inp);
+            if (pos < session.current.inputs.length - 1) session.current.inputs[pos + 1].focus();
+          }
+          if (session.current.inputs.every(x => x.value.length >= 1)) setTimeout(checkAnswer, 120);
         });
         inp.addEventListener('keydown', e => {
           const pos = session.current.inputs.indexOf(e.target);
@@ -926,7 +1062,7 @@ function renderQuestion() {
       }
     });
   }
-  
+
   if (session.current.inputs.length) session.current.inputs[0].focus();
 }
 
@@ -953,7 +1089,7 @@ function checkAnswer() {
       if (!ok) allOk = false;
     });
   }
-  
+
   const card = $('#question-card');
   if (allOk) {
     cur.done = true;
@@ -972,47 +1108,20 @@ function checkAnswer() {
     cur.attempts++;
     card.classList.add('wrong-flash');
     setTimeout(() => card.classList.remove('wrong-flash'), 500);
-    $('#feedback').textContent = '填错了，再试试（红色是错的）';
+    $('#feedback').textContent = '填错了，再试试';
     $('#feedback').className = 'msg center bad';
   }
 }
 
-$('#btn-hint').addEventListener('click', () => {
-  const cur = session.current; if (!cur || cur.done) return;
-  
-  if (cur.mode === 'whole' || cur.mode === 'phrase') {
-    cur.hintLevel = Math.min((cur.hintLevel || 0) + 1, 2);
-    const target = cur.mode === 'phrase' ? cur.targets[0] : cur.word.word;
-    const cleanTarget = target.replace(/[^\w']/g, '');
-    
-    if (cur.hintLevel === 1) {
-      cur.inputs[0].placeholder = cleanTarget[0] + '…（共 ' + cleanTarget.length + ' 个字母）';
-    } else if (cur.hintLevel === 2) {
-      cur.inputs[0].placeholder = cleanTarget.split('').map((c, i) => i === 0 ? c : '_').join('');
-    }
-  } else {
-    const empty = cur.inputs.findIndex(inp => !inp.value);
-    if (empty >= 0) {
-      cur.inputs[empty].value = cur.targets[empty];
-      cur.inputs[empty].classList.add('right');
-      if (cur.inputs.every(x => x.value.length >= 1)) setTimeout(checkAnswer, 120);
-    }
-  }
-  if (cur.hintLevel) $('#feedback').textContent = '已使用提示';
-});
-
 $('#btn-skip').addEventListener('click', () => {
   if (!session || !session.current) return;
   const cur = session.current;
+  if (cur.done) return;
   cur.done = true;
-  const w = session.queue.splice(session.index, 1)[0];
-  session.queue.push(w);
-  if (session.index >= session.queue.length - 1) {
-    session.wrong++; session.wrongWords.push(w);
-    showResult(false);
-  } else {
-    renderQuestion();
-  }
+  session.wrong++;
+  session.wrongWords.push(cur.word);
+  $('#q-wrong').textContent = session.wrong;
+  showResult(false);
 });
 
 $('#btn-reveal').addEventListener('click', () => {
@@ -1027,11 +1136,11 @@ function showResult(perfect) {
   const cur = session.current; const w = cur.word;
   const status = $('#result-status');
   if (perfect) { status.textContent = '🎉 一次答对！'; status.className = 'result-status good'; }
-  else if (!cur.done) { status.textContent = '📖 正确答案'; status.className = 'result-status bad'; }
-  else { status.textContent = '✔ 答对了（有修改过）'; status.className = 'result-status good'; }
+  else if (cur.done) { status.textContent = '✔ 答对了（有修改过）'; status.className = 'result-status good'; }
+  else { status.textContent = '📖 正确答案'; status.className = 'result-status bad'; }
 
   const wordEl = $('#result-word'); wordEl.innerHTML = '';
-  
+
   if (cur.mode === 'phrase') {
     const tokens = w.word.split(/\s+/).filter(Boolean);
     const blankIdx = cur.idxs[0];
@@ -1073,10 +1182,10 @@ $('#btn-quit').addEventListener('click', () => {
 });
 
 function showEnd() {
-  const total = session.queue.length;
+  const total = session.totalOriginal;
   $('#end-perfect').textContent = session.correct;
   $('#end-total').textContent = total;
-  $('#end-detail').textContent = `一次答对 ${session.correct} 个；错词 ${session.wrongWords.length} 个`;
+  $('#end-detail').textContent = `一次答对 ${session.correct} 个；本轮错词 ${session.wrongWords.length} 个`;
   const box = $('#end-wrong'); box.innerHTML = '';
   if (session.wrongWords.length) {
     const h = document.createElement('h3'); h.textContent = `本轮错词（${session.wrongWords.length} 个）`; box.appendChild(h);
@@ -1087,23 +1196,28 @@ function showEnd() {
       row.append(wd, tr); box.appendChild(row);
     });
     $('#btn-retry-wrong').hidden = false;
-  } else { $('#btn-retry-wrong').hidden = true; }
+  } else {
+    $('#btn-retry-wrong').hidden = true;
+  }
   showPracticeView('end');
 }
 
 $('#btn-retry-wrong').addEventListener('click', () => {
   if (!session || !session.wrongWords.length) return;
-  startPractice(session.wrongWords, { shuffle: true, loop: false, difficulty: session.difficulty });
+  const wrongWords = session.wrongWords.slice();
+  startPractice(wrongWords, { shuffle: true, difficulty: session.difficulty, label: '本轮错词' });
 });
 $('#btn-back-start').addEventListener('click', () => { session = null; showPracticeView('start'); renderStart(); });
 $('#btn-start').addEventListener('click', () => {
   settings.difficulty = $('#start-difficulty').value;
   saveSettings(); syncSettingsUI();
-  const pool = filterByGroup(words, $('#start-group').value);
+  const pool = currentStartPool();
+  if (!pool.length) return;
   startPractice(pool, {
     shuffle: $('#start-shuffle').checked,
     loop: $('#start-repeat').checked,
-    difficulty: settings.difficulty
+    difficulty: settings.difficulty,
+    label: startGroupSel.size ? '已选分组' : '全部单词'
   });
 });
 
@@ -1128,7 +1242,7 @@ $('#set-voice').addEventListener('change', e => { settings.voiceName = e.target.
 $('#btn-test-speak').addEventListener('click', () => speak('hello'));
 
 /* ================================================================
- * GitHub 云同步（跨设备共享词库）
+ * GitHub 云同步
  * ================================================================ */
 const GH_KEY = 'vw_gh_sync_v1';
 let ghCfg = Object.assign({ owner: '', repo: '', branch: 'main', token: '' }, loadJSON(GH_KEY, {}));
@@ -1176,7 +1290,6 @@ function ghMsg(text, kind) {
   el.className = 'msg' + (kind ? ' ' + kind : '');
 }
 
-/* 若部署在 GitHub Pages 上，从网址自动推断用户名和仓库名 */
 function ghAutoDetect() {
   try {
     const h = location.hostname;
@@ -1189,7 +1302,6 @@ function ghAutoDetect() {
   } catch (e) {}
 }
 
-/* ---------- 拉取 ---------- */
 async function ghFetchRemote() {
   const res = await fetch(`${ghApiUrl()}?ref=${encodeURIComponent(ghBranch())}&t=${Date.now()}`, { headers: ghHeaders(false) });
   if (res.status === 404) return null;
@@ -1205,7 +1317,6 @@ async function ghFetchRemote() {
   return { sha: meta.sha, data };
 }
 
-/* 把远端数据合并进本地（按 词+分组 去重），与文件夹同步的合并逻辑一致 */
 function ghMergeRemote(norm) {
   const seen = new Set(words.map(w => (w.word || '').toLowerCase() + '|' + w.groupId));
   const gmap = {};
@@ -1234,24 +1345,21 @@ async function ghPull(silent) {
   try {
     const remote = await ghFetchRemote();
     if (!remote) {
-      // 仓库里还没有 words.json：把本地数据推上去建立它
       if (words.length) { await ghPush(); } else { setGhStatus('ok'); }
       return;
     }
     const norm = normalizeData(remote.data.words || [], remote.data.groups || [], remote.data.categories || []);
     const remoteSig = dataSignature(norm.words, norm.groups, norm.categories);
     if (remoteSig === dataSignature(words, groups, categories) || remoteSig === ghLastPushSig) {
-      setGhStatus('ok'); return; // 与本地一致，无需处理
+      setGhStatus('ok'); return;
     }
     if (!words.length) {
-      // 本地是空的：直接用远端
       words = norm.words; groups = norm.groups; categories = norm.categories;
       saveWords(); saveGroups(); saveCategories(); refreshAll();
       setGhStatus('ok');
       if (!silent) toast('已从 GitHub 加载 ' + words.length + ' 个单词', 'ok');
       return;
     }
-    // 两边都有数据且不一致：让用户选择
     const choice = prompt(
       `GitHub 上有 ${norm.words.length} 个单词，本地有 ${words.length} 个。\n` +
       `GitHub 文件保存时间：${remote.data.savedAt ? new Date(remote.data.savedAt).toLocaleString() : '未知'}\n\n` +
@@ -1276,10 +1384,9 @@ async function ghPull(silent) {
   } finally { ghBusy = false; }
 }
 
-/* ---------- 推送 ---------- */
 async function ghPush() {
   if (!ghConfigured() || ghBusy) return;
-  if (!ghCfg.token) { setGhStatus(); return; } // 未填令牌：只读模式，改动仅保存在本机
+  if (!ghCfg.token) { setGhStatus(); return; }
   ghBusy = true; setGhStatus('pushing');
   try {
     const body = JSON.stringify({ version: 2, savedAt: new Date().toISOString(), categories, groups, words }, null, 2);
@@ -1293,7 +1400,6 @@ async function ghPush() {
     if (sha) payload.sha = sha;
     let res = await fetch(ghApiUrl(), { method: 'PUT', headers: ghHeaders(true), body: JSON.stringify(payload) });
     if ((res.status === 409 || res.status === 422) && sha) {
-      // 远端刚被别的设备更新过：取最新 SHA 重试一次（后保存者覆盖）
       const meta = await fetch(`${ghApiUrl()}?ref=${encodeURIComponent(ghBranch())}&t=${Date.now()}`, { headers: ghHeaders(false) }).then(r => r.ok ? r.json() : null);
       if (meta && meta.sha) {
         payload.sha = meta.sha;
@@ -1314,12 +1420,11 @@ async function ghPush() {
 }
 
 const scheduleGhPush = (delay) => {
-  if (!ghConfigured() || !ghCfg.token) return; // 未填令牌不推送，避免报错
+  if (!ghConfigured() || !ghCfg.token) return;
   clearTimeout(ghTimer);
   ghTimer = setTimeout(ghPush, delay === 0 ? 0 : 3000);
 };
 
-/* ---------- 设置界面 ---------- */
 function syncGhUI() {
   $('#gh-owner').value = ghCfg.owner || '';
   $('#gh-repo').value = ghCfg.repo || '';
@@ -1388,7 +1493,7 @@ renderWordList();
 renderStart();
 syncSettingsUI();
 updateSelBar();
-initGh(); // 只保留 GitHub 初始化
+initGh();
 
 document.addEventListener('keydown', e => {
   if (!$('#tab-practice').classList.contains('active')) return;
@@ -1401,9 +1506,8 @@ document.addEventListener('keydown', e => {
 (function initTheme() {
   const savedTheme = localStorage.getItem('vw_theme');
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  
   const currentTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-  
+
   if (currentTheme === 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark');
     $('#btn-theme-toggle').textContent = '☀️';
