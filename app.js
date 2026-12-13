@@ -1,7 +1,7 @@
 'use strict';
 
 /* ================================================================
- * 挖空记单词 —— 全部逻辑
+ * 挖空记单词 —— 最终优化版
  * ================================================================ */
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -124,22 +124,59 @@ function pickVoice() {
   return voices.find(v => v.lang.toLowerCase() === 'en-us') ||
          voices.find(v => v.lang.toLowerCase() === 'en-gb') || voices[0];
 }
+
+let speakTimer = null;
 function speak(text) {
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
+  if (!('speechSynthesis' in window)) {
+    toast('当前浏览器不支持语音朗读', 'err');
+    return;
+  }
+  
   const clean = String(text).replace(/[*＊]/g, ' ').replace(/\s+/g, ' ').trim();
   if (!clean) return;
-  const times = Math.max(1, Number(settings.repeat) || 1);
-  let i = 0;
-  const sayOnce = () => {
-    const u = new SpeechSynthesisUtterance(clean);
-    const v = pickVoice();
-    if (v) u.voice = v;
-    u.lang = 'en-US'; u.rate = settings.rate;
-    u.onend = () => { i++; if (i < times) setTimeout(sayOnce, 250); };
-    speechSynthesis.speak(u);
-  };
-  sayOnce();
+
+  speechSynthesis.cancel();
+  clearTimeout(speakTimer);
+
+  speakTimer = setTimeout(() => {
+    const times = Math.max(1, Number(settings.repeat) || 1);
+    let i = 0;
+    
+    const sayOnce = () => {
+      const u = new SpeechSynthesisUtterance(clean);
+      const v = pickVoice();
+      if (v) {
+        u.voice = v;
+        u.lang = v.lang;
+      } else {
+        u.lang = 'en-US';
+      }
+      
+      u.rate = settings.rate || 0.9;
+      u.volume = 1.0;
+      
+      if (speechSynthesis.paused) {
+        speechSynthesis.resume();
+      }
+      
+      u.onend = () => { 
+        i++; 
+        if (i < times) setTimeout(sayOnce, 250); 
+      };
+      
+      u.onerror = (e) => {
+        if (e.error === 'interrupted' || e.error === 'canceled') return;
+        console.warn('朗读失败:', e.error);
+        if (e.error === 'not-allowed') {
+          toast('浏览器拦截了自动播放，请先手动点一下屏幕', 'err');
+        }
+      };
+      
+      speechSynthesis.speak(u);
+    };
+    
+    sayOnce();
+  }, 150);
 }
 
 /* ================================================================
@@ -342,7 +379,6 @@ function filterByGroup(list, val) {
   return list;
 }
 
-/* 按多个分组标识过滤：sel 为 Set，元素可为 'grp:xxx'、'cat:xxx'、'__none__' */
 function filterByGroupSelection(list, sel) {
   if (!sel || !sel.size) return list;
   const gids = new Set();
@@ -437,7 +473,6 @@ function renderStartGroupPicker() {
     return chip;
   };
 
-  // 未分组
   const noneCount = words.filter(w => !w.groupId).length;
   if (noneCount || !categories.length) {
     box.appendChild(makeChip('__none__', '未分组', noneCount));
@@ -490,10 +525,7 @@ function renderStartGroupPicker() {
 }
 
 function currentStartPool() {
-  // 如果用户什么都没选，直接返回 0 个单词
   if (startGroupSel.size === 0) return [];
-  
-  // 否则按用户的选择过滤
   return filterByGroupSelection(words, startGroupSel);
 }
 
@@ -509,34 +541,30 @@ function updateStartPool() {
   if (empty) {
     empty.hidden = pool.length > 0;
     if (startGroupSel.size === 0) {
-  empty.textContent = '当前没有勾选任何分组，请在上面勾选后才能开始练习。';
-} else {
-  empty.textContent = words.length ? '所选分组下没有单词，换一组试试。' : '词库是空的，请先到「单词库」导入单词。';
-}
+      empty.textContent = '当前没有勾选任何分组，请在上面勾选后才能开始练习。';
+    } else {
+      empty.textContent = words.length ? '所选分组下没有单词，换一组试试。' : '词库是空的，请先到「单词库」导入单词。';
+    }
   }
 
-  // 动态更新提示语
   const hintEl = $('#start-hint');
   if (hintEl) {
     if (startGroupSel.size === 0) {
-      hintEl.textContent = '未限制分组，当前为全部单词';
+      hintEl.textContent = '未选择分组';
     } else {
       hintEl.textContent = `已选择 ${startGroupSel.size} 个分组（含单元/分类）`;
     }
   }
 }
 
-/* 分组多选快捷按钮 */
 document.addEventListener('click', e => {
   if (e.target && e.target.id === 'btn-start-group-all') {
     startGroupSel.clear();
-    const byName = (a, b) => a.name.localeCompare(b.name, 'zh');
     if (words.some(w => !w.groupId)) startGroupSel.add('__none__');
     categories.forEach(c => {
       if (groups.some(g => g.cat === c.id)) startGroupSel.add('cat:' + c.id);
     });
     groups.filter(g => !g.cat || !getCategory(g.cat)).forEach(g => startGroupSel.add('grp:' + g.id));
-    // 全选时直接显示全部单词，等价于无筛选
     renderStartGroupPicker();
     updateStartPool();
   }
@@ -1096,7 +1124,7 @@ function checkAnswer() {
     card.classList.add('correct-flash');
     if (cur.attempts === 0) session.correct++;
     else {
-      if (settings.lenient) { /* 改对算答对，不计错 */ }
+      if (settings.lenient) { }
       else { session.wrong++; session.wrongWords.push(cur.word); }
     }
     $('#feedback').textContent = cur.attempts === 0 ? '✔ 一次答对！' : '✔ 答对了';
@@ -1108,7 +1136,7 @@ function checkAnswer() {
     cur.attempts++;
     card.classList.add('wrong-flash');
     setTimeout(() => card.classList.remove('wrong-flash'), 500);
-    $('#feedback').textContent = '填错了，再试试';
+    $('#feedback').textContent = '填错了，再试试（红色是错的）';
     $('#feedback').className = 'msg center bad';
   }
 }
@@ -1242,7 +1270,7 @@ $('#set-voice').addEventListener('change', e => { settings.voiceName = e.target.
 $('#btn-test-speak').addEventListener('click', () => speak('hello'));
 
 /* ================================================================
- * GitHub 云同步
+ * GitHub 云同步（跨设备共享词库）
  * ================================================================ */
 const GH_KEY = 'vw_gh_sync_v1';
 let ghCfg = Object.assign({ owner: '', repo: '', branch: 'main', token: '' }, loadJSON(GH_KEY, {}));
@@ -1497,7 +1525,14 @@ initGh();
 
 document.addEventListener('keydown', e => {
   if (!$('#tab-practice').classList.contains('active')) return;
-  if ($('#view-result').classList.contains('active') && e.key === 'Enter') { $('#btn-next').click(); }
+  
+  // 如果焦点在输入框里，按回车不要去点下一题，而是让输入框自己处理
+  if (e.target.tagName === 'INPUT' && e.key === 'Enter') return; 
+
+  if ($('#view-result').classList.contains('active') && e.key === 'Enter') {
+    e.preventDefault();
+    $('#btn-next').click();
+  }
 });
 
 /* ================================================================
@@ -1506,8 +1541,9 @@ document.addEventListener('keydown', e => {
 (function initTheme() {
   const savedTheme = localStorage.getItem('vw_theme');
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  
   const currentTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-
+  
   if (currentTheme === 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark');
     $('#btn-theme-toggle').textContent = '☀️';
