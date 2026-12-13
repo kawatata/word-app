@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-13T01:36:03.579Z",
+  "savedAt": "2026-12-13T01:36:18.117Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -1765,10 +1765,10 @@
     },
     {
       "id": "mxkag49a3p8tn",
-      "word": "Miss  （",
-      "trans": "学生对女教师的称呼）老师；女士",
+      "word": "Miss",
+      "trans": "（学生对女教师的称呼）老师；女士",
       "phon": "/mɪs/",
-      "groupId": "mxkadmnzxjhaq"
+      "groupId": "mxjyiv2ja59w8"
     },
     {
       "id": "mxkag49a6vs2n",
