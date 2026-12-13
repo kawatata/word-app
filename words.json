@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-13T01:38:05.523Z",
+  "savedAt": "2026-12-13T01:38:16.246Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -2738,9 +2738,9 @@
     },
     {
       "id": "mxklwfaufb2n0",
-      "word": "a lot  of/əv/",
+      "word": "a lot  of",
       "trans": "大量；许多",
-      "phon": "/lɒt/",
+      "phon": "/lɒt/əv/",
       "groupId": "mxjyiv2je2bzg"
     },
     {
