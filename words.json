@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-13T01:37:05.584Z",
+  "savedAt": "2026-12-13T01:37:15.125Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -2570,8 +2570,8 @@
     },
     {
       "id": "mxklppgqwctt8",
-      "word": "there  （",
-      "trans": "表示存在或发生）；在那里",
+      "word": "there",
+      "trans": "（表示存在或发生）；在那里",
       "phon": "/ðeə(r)/",
       "groupId": "mxjyiv2j8ql3u"
     },
