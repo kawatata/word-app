@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-13T01:37:15.125Z",
+  "savedAt": "2026-12-13T01:37:39.322Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -2619,9 +2619,9 @@
     },
     {
       "id": "mxklppgqz5o3q",
-      "word": "bus  stop/stɒp/",
+      "word": "bus  stop",
       "trans": "公共汽车站",
-      "phon": "/bʌs/",
+      "phon": "/bʌs/stɒp/",
       "groupId": "mxjyiv2j8ql3u"
     },
     {
