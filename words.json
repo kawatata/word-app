@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-13T01:35:47.794Z",
+  "savedAt": "2026-12-13T01:35:54.378Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -1583,10 +1583,10 @@
     },
     {
       "id": "mxkacgl12kad4",
-      "word": "grandfather  （",
-      "trans": "外）祖父；爷爷；姥爷；外公",
+      "word": "grandfather",
+      "trans": "（外）祖父；爷爷；姥爷；外公",
       "phon": "/'ɡrɑːnfɑːðə(r)/",
-      "groupId": "mxkadioq4tlxk"
+      "groupId": "mxjyiv2juqb7k"
     },
     {
       "id": "mxkacgl11kvmz",
