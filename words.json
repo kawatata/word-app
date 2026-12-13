@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-13T01:37:39.322Z",
+  "savedAt": "2026-12-13T01:38:05.523Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -2731,9 +2731,9 @@
     },
     {
       "id": "mxklwfaultnd0",
-      "word": "police  officer/'ɒfɪsə(r)/",
+      "word": "police  officer",
       "trans": "警察；警员",
-      "phon": "/pə'liːs/",
+      "phon": "/pə'liːs/'ɒfɪsə(r)/",
       "groupId": "mxjyiv2je2bzg"
     },
     {
