@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-13T01:38:16.246Z",
+  "savedAt": "2026-12-13T01:38:24.994Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -2780,8 +2780,8 @@
     },
     {
       "id": "mxklwfaup7iky",
-      "word": "Ms  （",
-      "trans": "用于女子的姓氏或姓名前，不指明婚否）女士",
+      "word": "Ms",
+      "trans": "（用于女子的姓氏或姓名前，不指明婚否）女士",
       "phon": "/mɪz/",
       "groupId": "mxjyiv2je2bzg"
     },
