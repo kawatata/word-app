@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-13T01:38:44.142Z",
+  "savedAt": "2026-12-13T01:38:54.771Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -3081,8 +3081,8 @@
     },
     {
       "id": "mxklyx46e4e1t",
-      "word": "leaf   (",
-      "trans": "复数 leaves /liːvz/) 叶",
+      "word": "leaf",
+      "trans": "(复数 leaves /liːvz/) 叶",
       "phon": "/liːf/",
       "groupId": "mxjyiv2jcqqu6"
     },
