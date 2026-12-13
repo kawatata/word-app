@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-13T01:35:37.593Z",
+  "savedAt": "2026-12-13T01:35:47.794Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -1562,10 +1562,10 @@
     },
     {
       "id": "mxkacgl1y0qtt",
-      "word": "dad  （",
-      "trans": "口语）爸爸；爹爹",
+      "word": "dad",
+      "trans": "（口语）爸爸；爹爹",
       "phon": "/dæd/",
-      "groupId": "mxkadioq4tlxk"
+      "groupId": "mxjyiv2juqb7k"
     },
     {
       "id": "mxkacgl18kid3",
