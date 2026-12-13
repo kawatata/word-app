@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-13T01:36:18.117Z",
+  "savedAt": "2026-12-13T01:36:31.037Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -2087,10 +2087,10 @@
     },
     {
       "id": "mxkak2xrsn7a2",
-      "word": "old  （",
-      "trans": "多少）岁；年纪；旧的",
+      "word": "old",
+      "trans": "（多少）岁；年纪；旧的",
       "phon": "/əʊld/",
-      "groupId": "mxkadtn20k5pw"
+      "groupId": "mxjyiv2j4ojlm"
     },
     {
       "id": "mxkak2xrrdeai",
