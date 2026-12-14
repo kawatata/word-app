@@ -122,6 +122,687 @@ function renderWrongBankViews() {
   renderInto('#wrong-bank-list-pr', '#wrong-bank-count-pr');
 }
 
+/* ---------- 积分与宠物（仅本机保存，不参与 GitHub 同步） ---------- */
+const PET_KEY = 'vw_pet_v1';
+const PET_DEFS = [
+  { id: 'cat', name: '小黑猫', emoji: '🐈‍⬛', price: 80, favorite: 'fish', desc: '安静又黏人，喜欢趴在旁边看你背单词。' },
+  { id: 'rabbit', name: '小白兔', emoji: '🐰', price: 100, favorite: 'cake', desc: '蹦蹦跳跳，你答对时它会开心地竖起耳朵。' },
+  { id: 'dog', name: '小柴犬', emoji: '🐶', price: 120, favorite: 'catfood', desc: '热情忠诚，最喜欢陪你完成一整轮练习。' },
+  { id: 'panda', name: '胖达', emoji: '🐼', price: 200, favorite: 'cake', desc: '慢悠悠的学霸，适合长期陪伴和复习。' }
+];
+const PET_FOODS = [
+  { id: 'fish', name: '小鱼干', emoji: '🐟', price: 10, fullness: 25, mood: 8, desc: '香脆可口，饱食度 +25，心情 +8。' },
+  { id: 'catfood', name: '营养猫粮', emoji: '🥣', price: 15, fullness: 35, mood: 10, desc: '营养均衡，饱食度 +35，心情 +10。' },
+  { id: 'cake', name: '草莓蛋糕', emoji: '🍰', price: 30, fullness: 20, mood: 25, desc: '甜甜的奖励，饱食度 +20，心情 +25。' }
+];
+
+/* 内置 16×16 像素宠物：无需外部图片，离线也能显示 */
+const PET_PIXEL_ART = {
+  cat: [
+    '................',
+    '..KK......KK....',
+    '..KPK....KPK....',
+    '..KKKKKKKKKK....',
+    '.KKKKKKKKKKKK...',
+    '.KKYKKKKKKYKK...',
+    '.KKKKKWWKKKKK...',
+    '.KKKKWWWWKKKK...',
+    '..KKKWWWWKKKKK..',
+    '..KKKKKKKKKK....',
+    '.KKKKKWWKKKKK...',
+    '.KKKKKWWKKKKK...',
+    '..KKKKWWKKKK....',
+    '..KKKKK..KKKK...',
+    '...KKK....KKK...',
+    '................'
+  ],
+  rabbit: [
+    '...WW......WW...',
+    '...WP......PW...',
+    '...WW......WW...',
+    '...WW......WW...',
+    '..WWWWWWWWWWWW..',
+    '.WWWWWWWWWWWWWW.',
+    '.WWYWWWWWWYWWW..',
+    '.WWWWWWWWWWWWW..',
+    '..WWWPPWWPPWWW..',
+    '..WWWWWWWWWWWW..',
+    '.WWWWWWWWWWWWWW.',
+    '.WWWWWNNWWWWWW..',
+    '..WWWWNNWWWW....',
+    '..WWWW..WWWW....',
+    '...WWW..WWW.....',
+    '................'
+  ],
+  dog: [
+    '................',
+    '.BB..........BB.',
+    '.BBB........BBB.',
+    '.BBBBBBBBBBBBBB.',
+    '.BBYBBBBBBYBBB..',
+    '.BBBBBBBBBBBBB..',
+    '.BBBWWWWWWBBB...',
+    '..BBWWNNWWBB....',
+    '..BBBBBBBBBB....',
+    '.BBBBBBBBBBBB...',
+    '.BBBBWWWWBBBB...',
+    '.BBBBWWWWBBBB...',
+    '..BBBWWWWBBB....',
+    '..BBBB..BBBB....',
+    '...BB....BB.....',
+    '................'
+  ],
+  panda: [
+    '..KK........KK..',
+    '.KKKK......KKKK.',
+    '.KKKKKKKKKKKKKK.',
+    '.KKKKKKKKKKKKKK.',
+    '.KKWWKKKKKKWWKK.',
+    '.KWWWKKKKKKWWWK.',
+    '.KWWYKKKKKKYWWK.',
+    '.KKWWKKKKKKWWKK.',
+    '..KKKKKWWKKKK...',
+    '..KKKKWWWWKKK...',
+    '.KKKKKWWWWKKKK..',
+    '.KKKKKWWWWKKKK..',
+    '..KKKKWWWWKKK...',
+    '..KKKKK..KKKK...',
+    '...KKK....KKK...',
+    '................'
+  ]
+};
+const PET_PIXEL_COLORS = {
+  K: '#20242e',
+  W: '#f8fafc',
+  P: '#f9a8d4',
+  Y: '#fde047',
+  B: '#d97706',
+  N: '#fb7185'
+};
+function petArtHTML(id) {
+  const rows = PET_PIXEL_ART[id] || PET_PIXEL_ART.cat;
+  let rects = '';
+  rows.forEach((row, y) => {
+    Array.from(row).forEach((ch, x) => {
+      const fill = PET_PIXEL_COLORS[ch];
+      if (fill) rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}"/>`;
+    });
+  });
+  return `<svg class="pet-pixel" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+}
+const PET_FULLNESS_DECAY_PER_HOUR = 4;
+const PET_MOOD_DECAY_PER_HOUR = 2;
+const PET_HUNGRY_MOOD_EXTRA = 3;
+const PET_PET_GAIN = 3;
+const PET_PET_COOLDOWN = 5000;
+const PET_FEED_COOLDOWN = 800;
+const PET_RECORD_LIMIT = 50;
+
+let petState = Object.assign({
+  points: 0,
+  totalEarned: 0,
+  level: 1,
+  owned: {},
+  ownedAt: {},
+  active: null,
+  happiness: {},
+  fullness: {},
+  inventory: {},
+  records: [],
+  selectedFood: 'fish',
+  floatCollapsed: false,
+  pendingLevelUp: false,
+  lastTick: Date.now(),
+  lastPet: 0,
+  lastFeed: 0
+}, loadJSON(PET_KEY, {}));
+
+petState.owned = petState.owned || {};
+petState.ownedAt = petState.ownedAt || {};
+petState.happiness = petState.happiness || {};
+petState.fullness = petState.fullness || {};
+petState.inventory = petState.inventory || {};
+petState.records = Array.isArray(petState.records) ? petState.records : [];
+petState.level = Number(petState.level) || petLevel();
+if (!PET_FOODS.some(f => f.id === petState.selectedFood)) petState.selectedFood = PET_FOODS[0].id;
+
+function savePet() { saveJSON(PET_KEY, petState); }
+function getPetDef(id) { return PET_DEFS.find(p => p.id === id) || null; }
+function getFoodDef(id) { return PET_FOODS.find(f => f.id === id) || null; }
+function petLevel() { return Math.floor((petState.totalEarned || 0) / 100) + 1; }
+function petMoodText(fullness, happiness) {
+  if (fullness < 20) return '肚子饿扁啦，快去背包喂它';
+  if (happiness >= 80) return '开心得想蹭蹭你';
+  if (happiness >= 55) return '心情不错，继续加油';
+  if (happiness >= 30) return '有点想你，快来陪陪它';
+  return '有点难过，摸摸它或喂点食物吧';
+}
+function addPetRecord(type, text) {
+  petState.records.unshift({ id: uid(), time: Date.now(), type, text });
+  petState.records = petState.records.slice(0, PET_RECORD_LIMIT);
+  savePet();
+}
+function decayPetStats() {
+  const now = Date.now();
+  const hours = Math.max(0, (now - (petState.lastTick || now)) / 3600000);
+  if (hours < 1) return;
+  const steps = Math.floor(hours);
+  Object.keys(petState.owned || {}).forEach(id => {
+    const fullness = Math.max(0, Number(petState.fullness[id] ?? 80) - PET_FULLNESS_DECAY_PER_HOUR * steps);
+    let moodLoss = PET_MOOD_DECAY_PER_HOUR * steps;
+    if (fullness < 20) moodLoss += PET_HUNGRY_MOOD_EXTRA * steps;
+    petState.fullness[id] = fullness;
+    petState.happiness[id] = Math.max(0, Number(petState.happiness[id] ?? 80) - moodLoss);
+  });
+  petState.lastTick = now;
+  savePet();
+}
+function addPoints(amount) {
+  amount = Math.max(0, Math.round(Number(amount) || 0));
+  if (!amount) return;
+  const oldLevel = petLevel();
+  petState.points += amount;
+  petState.totalEarned += amount;
+  const newLevel = petLevel();
+  petState.level = newLevel;
+  if (newLevel > oldLevel) {
+    petState.pendingLevelUp = true;
+    addPetRecord('level', `宠物升到 Lv.${newLevel}，继续答题赚积分吧！`);
+    if ($('#tab-pet')?.classList.contains('active')) playPetLevelUp();
+  }
+  savePet();
+  updatePetHud();
+  spawnCoinFloat(amount);
+}
+function updatePetHud() {
+  const top = $('#pet-points-top');
+  const points = $('#pet-points');
+  const total = $('#pet-total-earned');
+  const level = $('#pet-level');
+  const topEmoji = $('#pet-top-emoji');
+  const floatEmoji = $('#pet-float-emoji');
+  const activeDef = getPetDef(petState.active);
+  if (top) top.textContent = petState.points;
+  if (points) points.textContent = petState.points;
+  if (total) total.textContent = petState.totalEarned;
+  if (level) level.textContent = petLevel();
+  if (topEmoji) topEmoji.innerHTML = activeDef ? petArtHTML(activeDef.id) : '⭐';
+  if (floatEmoji) floatEmoji.innerHTML = activeDef ? petArtHTML(activeDef.id) : '🐾';
+}
+function spawnCoinFloat(amount) {
+  const chip = $('#pet-points-chip');
+  if (!chip) return;
+  const coin = document.createElement('span');
+  coin.className = 'coin-float';
+  coin.textContent = `+${amount}`;
+  chip.appendChild(coin);
+  setTimeout(() => coin.remove(), 1100);
+}
+function spawnPetEmoji(emoji) {
+  const box = $('#pet-hearts');
+  if (!box) return;
+  const el = document.createElement('span');
+  el.className = 'pet-float-emoji';
+  el.textContent = emoji;
+  el.style.left = `${38 + Math.random() * 24}%`;
+  box.appendChild(el);
+  setTimeout(() => el.remove(), 1200);
+}
+function spawnPetHearts() {
+  const box = $('#pet-hearts');
+  if (!box) return;
+  for (let i = 0; i < 4; i++) {
+    const heart = document.createElement('span');
+    heart.className = 'pet-heart';
+    heart.textContent = i % 2 ? '💖' : '❤️';
+    heart.style.left = `${35 + Math.random() * 30}%`;
+    heart.style.animationDelay = `${i * 0.08}s`;
+    box.appendChild(heart);
+    setTimeout(() => heart.remove(), 1300);
+  }
+}
+function playPetAnimation(kind) {
+  const emoji = $('#pet-emoji');
+  if (!emoji) return;
+  emoji.classList.remove('happy', 'eat', 'level-up');
+  void emoji.offsetWidth;
+  emoji.classList.add(kind);
+  clearTimeout(playPetAnimation._timer);
+  playPetAnimation._timer = setTimeout(() => emoji.classList.remove('happy', 'eat', 'level-up'), 1000);
+}
+function playPetHappy() {
+  playPetAnimation('happy');
+  spawnPetHearts();
+}
+function playPetEat(foodEmoji) {
+  playPetAnimation('eat');
+  if (foodEmoji) spawnPetEmoji(foodEmoji);
+}
+function playPetLevelUp() {
+  playPetAnimation('level-up');
+  spawnPetEmoji('⭐');
+  setTimeout(() => spawnPetEmoji('✨'), 180);
+}
+function spawnPetHearts() {
+  const box = $('#pet-hearts');
+  if (!box) return;
+  for (let i = 0; i < 4; i++) {
+    const heart = document.createElement('span');
+    heart.className = 'pet-heart';
+    heart.textContent = i % 2 ? '💖' : '❤️';
+    heart.style.left = `${35 + Math.random() * 30}%`;
+    heart.style.animationDelay = `${i * 0.08}s`;
+    box.appendChild(heart);
+    setTimeout(() => heart.remove(), 1300);
+  }
+}
+function playPetHappy() {
+  const emoji = $('#pet-emoji');
+  if (!emoji) return;
+  emoji.classList.remove('happy');
+  void emoji.offsetWidth;
+  emoji.classList.add('happy');
+  spawnPetHearts();
+}
+function renderPetStage() {
+  const def = getPetDef(petState.active);
+  const emoji = $('#pet-emoji');
+  const name = $('#pet-name');
+  const mood = $('#pet-mood');
+  const happyBar = $('#pet-happiness-bar');
+  const happyText = $('#pet-happiness-text');
+  const fullBar = $('#pet-fullness-bar');
+  const fullText = $('#pet-fullness-text');
+  const feedBtn = $('#btn-feed');
+  const petBtn = $('#btn-pet');
+
+  if (!def) {
+    if (emoji) emoji.textContent = '❓';
+    if (name) name.textContent = '还没有宠物';
+    if (mood) mood.textContent = '去下面的宠物商店兑换一只吧';
+    if (happyBar) happyBar.style.width = '0%';
+    if (happyText) happyText.textContent = '--';
+    if (fullBar) fullBar.style.width = '0%';
+    if (fullText) fullText.textContent = '--';
+    if (feedBtn) feedBtn.disabled = true;
+    if (petBtn) petBtn.disabled = true;
+    renderPetBackpack();
+    return;
+  }
+
+  const happy = Math.max(0, Math.min(100, Number(petState.happiness[def.id] ?? 80)));
+  const fullness = Math.max(0, Math.min(100, Number(petState.fullness[def.id] ?? 80)));
+  const selectedFood = getFoodDef(petState.selectedFood) || PET_FOODS[0];
+  const selectedCount = Number(petState.inventory[selectedFood.id] || 0);
+
+  if (emoji) emoji.innerHTML = petArtHTML(def.id);
+  if (name) name.textContent = `${def.name} · Lv.${petLevel()}`;
+  if (mood) mood.textContent = petMoodText(fullness, happy);
+  if (happyBar) happyBar.style.width = `${happy}%`;
+  if (happyText) happyText.textContent = `${happy}/100`;
+  if (fullBar) fullBar.style.width = `${fullness}%`;
+  if (fullText) fullText.textContent = `${fullness}/100`;
+  if (feedBtn) {
+    feedBtn.disabled = selectedCount <= 0;
+    feedBtn.textContent = selectedCount > 0
+      ? `🍖 喂${selectedFood.name}（剩 ${selectedCount}）`
+      : '🍖 背包没有食物';
+  }
+  if (petBtn) petBtn.disabled = false;
+  renderPetBackpack();
+}
+function renderPetBackpack() {
+  const box = $('#pet-backpack');
+  if (!box) return;
+  box.innerHTML = '';
+  PET_FOODS.forEach(food => {
+    const count = Number(petState.inventory[food.id] || 0);
+    const item = document.createElement('div');
+    item.className = 'backpack-item' + (petState.selectedFood === food.id ? ' selected' : '') + (count ? '' : ' empty');
+
+    const icon = document.createElement('span');
+    icon.className = 'backpack-icon';
+    icon.textContent = food.emoji;
+
+    const info = document.createElement('div');
+    info.className = 'backpack-info';
+    const title = document.createElement('b');
+    title.textContent = food.name;
+    const desc = document.createElement('small');
+    desc.textContent = `×${count} · 饱食+${food.fullness} 心情+${food.mood}`;
+    info.append(title, desc);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn small primary';
+    btn.textContent = count ? '喂食' : '去购买';
+    if (count) {
+      btn.dataset.foodFeed = food.id;
+    } else {
+      btn.addEventListener('click', () => {
+        $('#food-shop')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        toast('先在食物商店购买这个食物吧');
+      });
+    }
+
+    item.append(icon, info, btn);
+    box.appendChild(item);
+  });
+}
+function renderPetShop() {
+  const shop = $('#pet-shop');
+  if (!shop) return;
+  shop.innerHTML = '';
+  PET_DEFS.forEach(def => {
+    const owned = !!petState.owned[def.id];
+    const active = petState.active === def.id;
+    const affordable = petState.points >= def.price;
+    const favorite = getFoodDef(def.favorite);
+
+    const card = document.createElement('div');
+    card.className = 'pet-card' + (active ? ' active' : '');
+
+    const icon = document.createElement('div');
+    icon.className = 'pet-card-emoji';
+    icon.innerHTML = petArtHTML(def.id);
+
+    const title = document.createElement('h3');
+    title.textContent = def.name;
+
+    const desc = document.createElement('p');
+    desc.className = 'pet-card-desc';
+    desc.textContent = def.desc;
+
+    const meta = document.createElement('div');
+    meta.className = 'pet-card-meta';
+    const price = document.createElement('span');
+    price.textContent = `兑换：${def.price} 积分`;
+    const fav = document.createElement('span');
+    fav.textContent = `最爱：${favorite ? favorite.emoji + favorite.name : '食物'}`;
+    meta.append(price, fav);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn ' + (active ? '' : 'primary');
+    if (active) {
+      btn.textContent = '✅ 陪伴中';
+      btn.disabled = true;
+    } else if (owned) {
+      btn.textContent = '选择陪伴';
+      btn.dataset.petAction = 'select';
+      btn.dataset.petId = def.id;
+    } else if (affordable) {
+      btn.textContent = `兑换（${def.price} 积分）`;
+      btn.dataset.petAction = 'buy';
+      btn.dataset.petId = def.id;
+    } else {
+      btn.textContent = `还差 ${def.price - petState.points} 积分`;
+      btn.disabled = true;
+    }
+
+    card.append(icon, title, desc, meta, btn);
+    shop.appendChild(card);
+  });
+}
+function renderFoodShop() {
+  const shop = $('#food-shop');
+  if (!shop) return;
+  shop.innerHTML = '';
+  PET_FOODS.forEach(food => {
+    const count = Number(petState.inventory[food.id] || 0);
+    const affordable = petState.points >= food.price;
+    const card = document.createElement('div');
+    card.className = 'food-card';
+
+    const icon = document.createElement('div');
+    icon.className = 'food-icon';
+    icon.textContent = food.emoji;
+
+    const title = document.createElement('h3');
+    title.textContent = food.name;
+
+    const desc = document.createElement('p');
+    desc.className = 'food-desc';
+    desc.textContent = food.desc;
+
+    const meta = document.createElement('div');
+    meta.className = 'food-meta';
+    const price = document.createElement('span');
+    price.textContent = `${food.price} 积分`;
+    const bag = document.createElement('span');
+    bag.textContent = `背包 ×${count}`;
+    meta.append(price, bag);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn primary';
+    btn.textContent = affordable ? '购买一个' : `还差 ${food.price - petState.points} 积分`;
+    btn.disabled = !affordable;
+    btn.dataset.foodBuy = food.id;
+
+    card.append(icon, title, desc, meta, btn);
+    shop.appendChild(card);
+  });
+}
+function renderPetRecords() {
+  const box = $('#pet-records');
+  if (!box) return;
+  if (!petState.records.length) {
+    box.innerHTML = '<div class="empty-tip">还没有成长记录。兑换宠物、购买食物、喂食或升级后会显示在这里。</div>';
+    return;
+  }
+  box.innerHTML = '';
+  const icons = { buy: '🎁', food: '🍱', feed: '🍖', level: '⭐', complete: '🎉', pet: '💗' };
+  petState.records.forEach(r => {
+    const row = document.createElement('div');
+    row.className = 'record-row';
+    const icon = document.createElement('span');
+    icon.className = 'record-icon';
+    icon.textContent = icons[r.type] || '📌';
+    const text = document.createElement('span');
+    text.className = 'record-text';
+    text.textContent = r.text;
+    const time = document.createElement('time');
+    time.className = 'record-time';
+    time.textContent = new Date(r.time).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    row.append(icon, text, time);
+    box.appendChild(row);
+  });
+}
+function renderPetCodex() {
+  const box = $('#pet-codex');
+  if (!box) return;
+  box.innerHTML = '';
+  PET_DEFS.forEach(def => {
+    const owned = !!petState.owned[def.id];
+    const active = petState.active === def.id;
+    const card = document.createElement('div');
+    card.className = 'codex-card' + (owned ? ' owned' : ' locked') + (active ? ' active' : '');
+
+    const emoji = document.createElement('div');
+    emoji.className = 'codex-emoji';
+    emoji.innerHTML = owned ? petArtHTML(def.id) : '❔';
+
+    const name = document.createElement('b');
+    name.textContent = owned ? def.name : '未解锁';
+
+    const status = document.createElement('small');
+    status.textContent = active ? '陪伴中' : owned ? '已拥有' : `${def.price} 积分兑换`;
+
+    card.append(emoji, name, status);
+    box.appendChild(card);
+  });
+}
+function renderPetFloat() {
+  const float = $('#pet-float');
+  const emoji = $('#pet-float-emoji');
+  const collapseBtn = $('#pet-float-collapse');
+  const def = getPetDef(petState.active);
+  if (!float) return;
+  if (emoji) emoji.innerHTML = def ? petArtHTML(def.id) : '🐾';
+  float.classList.toggle('collapsed', !!petState.floatCollapsed);
+  if (collapseBtn) collapseBtn.textContent = petState.floatCollapsed ? '+' : '−';
+  updatePetFloatVisibility();
+}
+function updatePetFloatVisibility() {
+  const float = $('#pet-float');
+  if (!float) return;
+  const activeTab = document.querySelector('.tab.active')?.dataset.tab;
+  const practiceStart = $('#view-start')?.classList.contains('active');
+  const show = activeTab === 'library' || activeTab === 'settings' || (activeTab === 'practice' && practiceStart);
+  float.hidden = !show;
+}
+function celebrateEndPet() {
+  const box = $('#end-pet-celebrate');
+  if (!box) return;
+  const def = getPetDef(petState.active);
+  if (!def || !session) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  $('#end-pet-emoji').innerHTML = petArtHTML(def.id);
+  $('#end-pet-title').textContent = `${def.name}为你庆祝！`;
+  const perfectAll = session.correct === session.totalOriginal;
+  $('#end-pet-text').textContent = perfectAll
+    ? '全部一次答对，太厉害啦！快去宠物乐园看看它吧。'
+    : `本轮一次答对 ${session.correct} 个，继续练习会更棒！`;
+  const emoji = $('#end-pet-emoji');
+  emoji.classList.remove('celebrate');
+  void emoji.offsetWidth;
+  emoji.classList.add('celebrate');
+}
+function renderPet() {
+  decayPetStats();
+  updatePetHud();
+  renderPetStage();
+  renderPetShop();
+  renderFoodShop();
+  renderPetRecords();
+  renderPetCodex();
+  renderPetFloat();
+  if (petState.pendingLevelUp && $('#tab-pet')?.classList.contains('active')) {
+    petState.pendingLevelUp = false;
+    savePet();
+    setTimeout(playPetLevelUp, 120);
+  }
+}
+function buyPet(id) {
+  const def = getPetDef(id);
+  if (!def || petState.owned[id]) return;
+  if (petState.points < def.price) {
+    toast('积分还不够，继续答题赚积分吧', 'bad');
+    return;
+  }
+  petState.points -= def.price;
+  petState.owned[id] = true;
+  petState.ownedAt[id] = Date.now();
+  petState.active = id;
+  petState.happiness[id] = 80;
+  petState.fullness[id] = 80;
+  addPetRecord('buy', `成功兑换「${def.name}」，它开始陪伴你啦。`);
+  savePet();
+  renderPet();
+  playPetHappy();
+  toast(`成功兑换「${def.name}」！`, 'ok');
+}
+function selectPet(id) {
+  if (!petState.owned[id]) return;
+  petState.active = id;
+  savePet();
+  renderPet();
+  playPetHappy();
+}
+function buyFood(id) {
+  const food = getFoodDef(id);
+  if (!food) return;
+  if (petState.points < food.price) {
+    toast('积分不足，先去答题赚积分吧', 'bad');
+    return;
+  }
+  petState.points -= food.price;
+  petState.inventory[id] = Number(petState.inventory[id] || 0) + 1;
+  petState.selectedFood = id;
+  addPetRecord('food', `购买了 1 个${food.name}，已放入背包。`);
+  savePet();
+  renderPet();
+  toast(`已购买${food.name}`, 'ok');
+}
+function feedActivePet(foodId) {
+  const def = getPetDef(petState.active);
+  if (!def) { toast('请先兑换一只宠物', 'bad'); return; }
+  const now = Date.now();
+  if (now - (petState.lastFeed || 0) < PET_FEED_COOLDOWN) return;
+
+  let food = foodId ? getFoodDef(foodId) : getFoodDef(petState.selectedFood);
+  if (!food || Number(petState.inventory[food.id] || 0) <= 0) {
+    food = PET_FOODS.find(f => Number(petState.inventory[f.id] || 0) > 0);
+  }
+  if (!food) {
+    toast('背包里没有食物，先去食物商店购买吧', 'bad');
+    $('#food-shop')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  petState.selectedFood = food.id;
+  petState.inventory[food.id] = Math.max(0, Number(petState.inventory[food.id] || 0) - 1);
+  const favoriteBonus = def.favorite === food.id ? 5 : 0;
+  petState.fullness[def.id] = Math.min(100, Number(petState.fullness[def.id] ?? 80) + food.fullness);
+  petState.happiness[def.id] = Math.min(100, Number(petState.happiness[def.id] ?? 80) + food.mood + favoriteBonus);
+  petState.lastFeed = now;
+  addPetRecord('feed', `喂了${food.name}，饱食度 +${food.fullness}，心情 +${food.mood + favoriteBonus}。`);
+  savePet();
+  updatePetHud();
+  renderPetStage();
+  renderFoodShop();
+  playPetEat(food.emoji);
+  toast(`${def.name}吃掉了${food.name}${favoriteBonus ? '，这是它的最爱！' : '，看起来很满足！'}`, 'ok');
+}
+function petActivePet() {
+  const def = getPetDef(petState.active);
+  if (!def) { toast('请先兑换一只宠物', 'bad'); return; }
+  const now = Date.now();
+  if (now - (petState.lastPet || 0) < PET_PET_COOLDOWN) {
+    toast('它正在享受抚摸，稍等一下哦');
+    return;
+  }
+  petState.lastPet = now;
+  petState.happiness[def.id] = Math.min(100, Number(petState.happiness[def.id] ?? 80) + PET_PET_GAIN);
+  savePet();
+  renderPetStage();
+  playPetHappy();
+}
+
+$('#pet-shop')?.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-pet-action]');
+  if (!btn) return;
+  const id = btn.dataset.petId;
+  if (btn.dataset.petAction === 'buy') buyPet(id);
+  if (btn.dataset.petAction === 'select') selectPet(id);
+});
+$('#food-shop')?.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-food-buy]');
+  if (btn) buyFood(btn.dataset.foodBuy);
+});
+$('#pet-backpack')?.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-food-feed]');
+  if (btn) feedActivePet(btn.dataset.foodFeed);
+});
+$('#btn-feed')?.addEventListener('click', () => feedActivePet());
+$('#btn-pet')?.addEventListener('click', petActivePet);
+$('#pet-points-chip')?.addEventListener('click', () => {
+  document.querySelector('[data-tab="pet"]')?.click();
+});
+$('#pet-float-main')?.addEventListener('click', () => {
+  document.querySelector('[data-tab="pet"]')?.click();
+});
+$('#pet-float-collapse')?.addEventListener('click', e => {
+  e.stopPropagation();
+  petState.floatCollapsed = !petState.floatCollapsed;
+  savePet();
+  renderPetFloat();
+});
+
 /* ---------- 迁移 ---------- */
 function normalizeData(wds, grps, cats) {
   let nCategories = (Array.isArray(cats) ? cats : [])
@@ -219,6 +900,8 @@ $$('.tab').forEach(btn => {
     $('#tab-' + name).classList.add('active');
     if (name === 'practice') renderStart();
     if (name === 'library') renderWordList();
+    if (name === 'pet') renderPet();
+    updatePetFloatVisibility();
   });
 });
 
@@ -985,6 +1668,7 @@ let session = null;
 
 function showPracticeView(name) {
   ['start', 'question', 'result', 'end'].forEach(v => $('#view-' + v).classList.toggle('active', v === name));
+  updatePetFloatVisibility();
 }
 
 function renderStart() {
@@ -1022,7 +1706,8 @@ function startPractice(pool, opts) {
     totalOriginal: queue.length,
     loop: !!opts.loop,
     difficulty: opts.difficulty || settings.difficulty,
-    shuffle: opts.shuffle !== false
+    shuffle: opts.shuffle !== false,
+    bonusAwarded: false
   };
   showPracticeView('question');
   renderQuestion();
@@ -1199,16 +1884,20 @@ function checkAnswer() {
   if (allOk) {
     cur.done = true;
     card.classList.add('correct-flash');
-    if (cur.attempts === 0) session.correct++;
-    else {
+    const firstTry = cur.attempts === 0;
+    if (firstTry) {
+      session.correct++;
+      addPoints(10);
+    } else {
       if (settings.lenient) { }
       else { session.wrong++; session.wrongWords.push(cur.word); }
+      addPoints(5);
     }
-    $('#feedback').textContent = cur.attempts === 0 ? '✔ 一次答对！' : '✔ 答对了';
+    $('#feedback').textContent = firstTry ? '✔ 一次答对！+10 积分' : '✔ 答对了 +5 积分';
     $('#feedback').className = 'msg center ok';
     $('#q-correct').textContent = session.correct;
     $('#q-wrong').textContent = session.wrong;
-    setTimeout(() => showResult(cur.attempts === 0), 600);
+    setTimeout(() => showResult(firstTry), 600);
   } else {
     cur.attempts++;
     card.classList.add('wrong-flash');
@@ -1242,9 +1931,32 @@ $('#btn-reveal').addEventListener('click', () => {
 function showResult(perfect) {
   const cur = session.current; const w = cur.word;
   const status = $('#result-status');
-  if (perfect) { status.textContent = '🎉 一次答对！'; status.className = 'result-status good'; }
-  else if (cur.done) { status.textContent = '✔ 答对了（有修改过）'; status.className = 'result-status good'; }
-  else { status.textContent = '📖 正确答案'; status.className = 'result-status bad'; }
+  const petTip = $('#result-pet-tip');
+  if (perfect) {
+    status.textContent = '🎉 一次答对！';
+    status.className = 'result-status good';
+    if (petTip) {
+      petTip.hidden = false;
+      petTip.textContent = '宠物很开心❤️';
+      petTip.className = 'pet-result-tip good';
+    }
+  } else if (cur.done) {
+    status.textContent = '✔ 答对了（有修改过）';
+    status.className = 'result-status good';
+    if (petTip) {
+      petTip.hidden = false;
+      petTip.textContent = '宠物为你加油💪';
+      petTip.className = 'pet-result-tip good';
+    }
+  } else {
+    status.textContent = '📖 正确答案';
+    status.className = 'result-status bad';
+    if (petTip) {
+      petTip.hidden = true;
+      petTip.textContent = '';
+      petTip.className = 'pet-result-tip';
+    }
+  }
 
   const wordEl = $('#result-word'); wordEl.innerHTML = '';
 
@@ -1290,9 +2002,14 @@ $('#btn-quit').addEventListener('click', () => {
 
 function showEnd() {
   const total = session.totalOriginal;
+  if (!session.bonusAwarded) {
+    session.bonusAwarded = true;
+    addPoints(5);
+  }
   $('#end-perfect').textContent = session.correct;
   $('#end-total').textContent = total;
-  $('#end-detail').textContent = `一次答对 ${session.correct} 个；本轮错词 ${session.wrongWords.length} 个`;
+  $('#end-detail').textContent = `一次答对 ${session.correct} 个；本轮错词 ${session.wrongWords.length} 个；完成奖励 +5 积分`;
+  celebrateEndPet();
   const box = $('#end-wrong'); box.innerHTML = '';
   if (session.wrongWords.length) {
     const h = document.createElement('h3'); h.textContent = `本轮错词（${session.wrongWords.length} 个）`; box.appendChild(h);
@@ -1601,6 +2318,7 @@ renderStart();
 syncSettingsUI();
 updateSelBar();
 renderWrongBankViews();
+renderPet();
 initGh();
 
 document.addEventListener('keydown', e => {

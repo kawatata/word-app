@@ -15,11 +15,17 @@
     <nav class="tabs">
       <button class="tab active" data-tab="library">单词库</button>
       <button class="tab" data-tab="practice">开始练习</button>
+      <button class="tab" data-tab="pet">宠物乐园</button>
       <button class="tab" data-tab="settings">设置</button>
     </nav>
-    <button id="btn-theme-toggle" class="btn ghost icon-btn" title="切换深色/浅色模式" style="border-radius: 50%; width: 40px; height: 40px; padding: 0; font-size: 1.2rem;">
-      🌙
-    </button>
+    <div class="top-actions">
+      <button id="pet-points-chip" class="points-chip" type="button" title="查看积分和宠物">
+        <span id="pet-top-emoji">⭐</span><b id="pet-points-top">0</b>
+      </button>
+      <button id="btn-theme-toggle" class="btn ghost icon-btn" title="切换深色/浅色模式" style="border-radius: 50%; width: 40px; height: 40px; padding: 0; font-size: 1.2rem;">
+        🌙
+      </button>
+    </div>
   </div>
 </header>
 
@@ -177,6 +183,7 @@
         <div id="result-word" class="result-word"></div>
         <div id="result-phon" class="result-phon"></div>
         <div id="result-trans" class="result-trans"></div>
+        <p id="result-pet-tip" class="pet-result-tip" hidden></p>
         <div class="row center-row">
           <button id="btn-speak" class="btn">🔊 朗读</button>
           <button id="btn-next" class="btn primary big">下一个 →</button>
@@ -190,12 +197,99 @@
         <p class="big-num"><span id="end-perfect">0</span> / <span id="end-total">0</span></p>
         <p class="hint">一次答对 / 总数</p>
         <p class="hint" id="end-detail"></p>
+        <div id="end-pet-celebrate" class="end-pet-celebrate" hidden>
+          <span id="end-pet-emoji">🐈‍⬛</span>
+          <div>
+            <b id="end-pet-title">宠物为你庆祝！</b>
+            <p id="end-pet-text">本轮完成啦，快去宠物乐园看看它吧。</p>
+          </div>
+        </div>
         <div id="end-wrong" class="end-wrong"></div>
         <div class="row center-row">
           <button id="btn-retry-wrong" class="btn" hidden>再练本轮错词</button>
           <button id="btn-back-start" class="btn primary">返回</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ 宠物乐园 ============ -->
+  <section id="tab-pet" class="view">
+    <div class="card pet-wallet">
+      <div>
+        <h2>⭐ 我的积分</h2>
+        <p class="hint">认真答题就能赚积分，积分可以兑换宠物、给宠物喂食。</p>
+      </div>
+      <div class="wallet-right">
+        <div class="points-big"><span>⭐</span><b id="pet-points">0</b></div>
+        <div class="pet-level-line">累计获得 <b id="pet-total-earned">0</b> 分 · 宠物等级 <b id="pet-level">1</b></div>
+      </div>
+    </div>
+
+    <div class="card pet-stage-card">
+      <h2>🏠 我的宠物</h2>
+      <div id="pet-stage" class="pet-stage">
+        <div class="pet-emoji" id="pet-emoji">❓</div>
+        <div class="pet-name" id="pet-name">还没有宠物</div>
+        <div class="pet-mood" id="pet-mood">去下面的宠物商店兑换一只吧</div>
+
+        <div class="pet-bars">
+          <div class="bar-block">
+            <div class="bar-label"><span>🍖 饱食度</span><b id="pet-fullness-text">--</b></div>
+            <div class="happiness-bar fullness"><i id="pet-fullness-bar"></i></div>
+          </div>
+          <div class="bar-block">
+            <div class="bar-label"><span>💗 心情值</span><b id="pet-happiness-text">--</b></div>
+            <div class="happiness-bar"><i id="pet-happiness-bar"></i></div>
+          </div>
+        </div>
+
+        <div class="row center-row pet-actions">
+          <button id="btn-feed" class="btn primary" type="button">🍖 喂食</button>
+          <button id="btn-pet" class="btn" type="button">🤚 摸摸它</button>
+        </div>
+
+        <div class="backpack-wrap">
+          <div class="backpack-title">🎒 我的背包</div>
+          <div id="pet-backpack" class="backpack"></div>
+        </div>
+
+        <div id="pet-hearts" class="pet-hearts" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛍️ 宠物商店</h2>
+      <p class="hint">兑换后可以随时切换陪伴。宠物会随时间消耗饱食度，饱食度太低时心情也会下降；食物需要先买进行囊，再从背包喂食。</p>
+      <div id="pet-shop" class="pet-shop"></div>
+    </div>
+
+    <div class="card">
+      <h2>🍱 食物商店</h2>
+      <p class="hint">购买的食物会放入背包。不同食物增加的饱食度和心情不同，喂食时会播放进食动画。</p>
+      <div id="food-shop" class="food-shop"></div>
+    </div>
+
+    <div class="pet-record-grid">
+      <div class="card">
+        <h2>📖 成长记录</h2>
+        <div id="pet-records" class="record-list"></div>
+      </div>
+      <div class="card">
+        <h2>🐾 宠物图鉴</h2>
+        <div id="pet-codex" class="codex-grid"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📋 积分规则</h2>
+      <ul class="rule-list">
+        <li><b>一次答对：+10 分</b>，答错后修改正确：+5 分。</li>
+        <li>跳过或直接看答案：本次不得积分，但仍会进入错题记录。</li>
+        <li>完成一整轮练习：额外 +5 分；重新练习错词时，答对仍可获得积分。</li>
+        <li>食物先在商店购买并放入背包，再喂食；饱食度和心情会随时间缓慢下降。</li>
+        <li>答题过程中不会弹出大宠物，只在积分数字上飘金币；结算页会出现庆祝反馈。</li>
+      </ul>
     </div>
   </section>
 
@@ -271,6 +365,14 @@
 </main>
 
 <footer class="footer">单词保存在浏览器（localStorage）并自动同步至 GitHub；错题本仅存本机。清除浏览器数据会丢失本地副本，建议定期导出 CSV 备份。</footer>
+
+<div id="pet-float" class="pet-float" hidden>
+  <button id="pet-float-main" class="pet-float-main" type="button" title="进入宠物乐园">
+    <span id="pet-float-emoji">🐈‍⬛</span>
+    <span class="pet-float-label">宠物乐园</span>
+  </button>
+  <button id="pet-float-collapse" class="pet-float-collapse" type="button" title="收起悬浮宠物">−</button>
+</div>
 
 <div id="gh-status" class="fs-float gh-float" hidden>☁️ 未同步</div>
 
