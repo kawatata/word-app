@@ -1,7 +1,7 @@
 'use strict';
 
 /* ================================================================
- * 挖空记单词 —— 最终优化版
+ * 挖空记单词 —— 全部逻辑（含独立本地错题本 + 在线真人发音 + 默认小写）
  * ================================================================ */
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -36,12 +36,14 @@ const SETTINGS_KEY = 'vw_settings_v1';
 const CATEGORIES_KEY = 'vw_categories_v1';
 const GROUPS_KEY = 'vw_groups_v1';
 const COLLAPSED_KEY = 'vw_collapsed_v1';
+const WRONG_BANK_KEY = 'vw_wrong_bank_v1'; // 独立本地错题本，不上传
 
 let words = loadJSON(WORDS_KEY, []);
 let groups = loadJSON(GROUPS_KEY, []);
 let categories = loadJSON(CATEGORIES_KEY, []);
+let wrongBank = loadJSON(WRONG_BANK_KEY, []); // [{id, word, phon, trans}]
 let settings = Object.assign(
-  { difficulty: 'none', autoRead: true, rate: 0.9, repeat: 1, voiceName: '', lenient: true },
+  { difficulty: 'none', autoRead: true, rate: 0.9, repeat: 1, voiceName: 'online', lenient: true },
   loadJSON(SETTINGS_KEY, {})
 );
 let selected = new Set();
@@ -53,11 +55,71 @@ const saveGroups = () => { saveJSON(GROUPS_KEY, groups); scheduleGhPush(); };
 const saveCategories = () => { saveJSON(CATEGORIES_KEY, categories); scheduleGhPush(); };
 const saveSettings = () => saveJSON(SETTINGS_KEY, settings);
 const saveCollapsed = () => saveJSON(COLLAPSED_KEY, Array.from(collapsedCats));
+const saveWrongBank = () => saveJSON(WRONG_BANK_KEY, wrongBank); // 绝不触发 GitHub 推送
 
 function moveGroupToCat(gid, catId) {
   const g = getGroup(gid);
   if (!g || g.cat === catId) return;
   g.cat = catId; saveGroups(); refreshAll();
+}
+
+/* ---------- 错题本操作 ---------- */
+function wrongKey(w) {
+  return String(w.word || '').trim().toLowerCase() + '|' + String(w.trans || '').trim();
+}
+function addToWrongBank(w) {
+  if (!w || !w.word) return;
+  const key = wrongKey(w);
+  if (wrongBank.some(x => wrongKey(x) === key)) return;
+  wrongBank.push({ id: uid(), word: w.word, phon: w.phon || '', trans: w.trans || '' });
+  saveWrongBank();
+  renderWrongBankViews();
+  renderStartGroupPicker();
+  updateStartPool();
+}
+function removeFromWrongBank(id) {
+  wrongBank = wrongBank.filter(x => x.id !== id);
+  saveWrongBank();
+  renderWrongBankViews();
+  renderStartGroupPicker();
+  updateStartPool();
+}
+function clearWrongBank() {
+  if (!wrongBank.length) return;
+  if (!confirm(`确定清空独立错题本中的全部 ${wrongBank.length} 个单词吗？（不影响主词库）`)) return;
+  wrongBank = [];
+  saveWrongBank();
+  renderWrongBankViews();
+  renderStartGroupPicker();
+  updateStartPool();
+  toast('已清空错题本', 'ok');
+}
+function renderWrongBankViews() {
+  const renderInto = (boxSel, countSel) => {
+    const box = $(boxSel); const countEl = $(countSel);
+    if (countEl) countEl.textContent = wrongBank.length;
+    if (!box) return;
+    if (!wrongBank.length) {
+      box.innerHTML = '<div class="empty-tip">暂无错题。练习时点「不会，看答案」或「跳过」会自动收录到这里。</div>';
+      return;
+    }
+    box.innerHTML = '';
+    wrongBank.forEach(w => {
+      const row = document.createElement('div'); row.className = 'word-row';
+      const wd = document.createElement('span'); wd.className = 'w'; wd.textContent = w.word;
+      const tr = document.createElement('span'); tr.className = 't'; tr.textContent = w.trans;
+      const ops = document.createElement('span'); ops.className = 'ops';
+      const sp = document.createElement('button'); sp.className = 'icon-btn'; sp.textContent = '🔊'; sp.title = '朗读'; sp.addEventListener('click', () => speak(w.word));
+      const del = document.createElement('button'); del.className = 'icon-btn'; del.textContent = '🗑️'; del.title = '移出错题本'; del.addEventListener('click', () => {
+        if (confirm(`把「${w.word}」移出错题本？`)) removeFromWrongBank(w.id);
+      });
+      ops.append(sp, del);
+      row.append(wd, tr, ops);
+      box.appendChild(row);
+    });
+  };
+  renderInto('#wrong-bank-list-lib', '#wrong-bank-count-lib');
+  renderInto('#wrong-bank-list-pr', '#wrong-bank-count-pr');
 }
 
 /* ---------- 迁移 ---------- */
@@ -93,64 +155,57 @@ function dataSignature(wds, grps, cats) {
 }
 
 /* ================================================================
- * 朗读
+ * 朗读（在线真人 MP3）
  * ================================================================ */
 let voices = [];
-function refreshVoices() {
-  if (!('speechSynthesis' in window)) return;
-  voices = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-  fillVoiceSelect();
-}
+let audioPlayer = null;
+let audioTimer = null;
+
+function refreshVoices() { fillVoiceSelect(); }
 if ('speechSynthesis' in window) {
   speechSynthesis.onvoiceschanged = refreshVoices;
-  refreshVoices();
 }
 function fillVoiceSelect() {
   const sel = $('#set-voice');
   if (!sel) return;
   sel.innerHTML = '';
-  const def = document.createElement('option');
-  def.value = ''; def.textContent = '自动选择';
-  sel.appendChild(def);
-  voices.forEach(v => {
-    const o = document.createElement('option');
-    o.value = v.name; o.textContent = `${v.name} (${v.lang})`;
-    sel.appendChild(o);
-  });
-  if (Array.from(sel.options).some(o => o.value === settings.voiceName)) sel.value = settings.voiceName;
-}
-function pickVoice() {
-  if (settings.voiceName) { const v = voices.find(x => x.name === settings.voiceName); if (v) return v; }
-  return voices.find(v => v.lang.toLowerCase() === 'en-us') ||
-         voices.find(v => v.lang.toLowerCase() === 'en-gb') || voices[0];
+  const o = document.createElement('option');
+  o.value = 'online';
+  o.textContent = '在线真人发音（有道美音）';
+  sel.appendChild(o);
+  sel.value = 'online';
 }
 
-let speakTimer = null;
 function speak(text) {
-  if (!('speechSynthesis' in window)) return;
-  
   const clean = String(text).replace(/[*＊]/g, ' ').replace(/\s+/g, ' ').trim();
   if (!clean) return;
 
-  // iOS 16 必须强制同步执行
-  const u = new SpeechSynthesisUtterance(clean);
-  const v = pickVoice();
-  if (v) {
-    u.voice = v;
-    u.lang = v.lang;
-  } else {
-    u.lang = 'en-US';
+  if (audioPlayer) {
+    try { audioPlayer.pause(); } catch (e) {}
+    audioPlayer = null;
   }
-  u.rate = settings.rate || 0.9;
-  u.volume = 1.0;
+  clearTimeout(audioTimer);
 
-  // 如果引擎卡在暂停，唤醒它
-  if (speechSynthesis.paused) {
-    speechSynthesis.resume();
-  }
+  const url = 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(clean) + '&type=2';
 
-  // 直接读！不要 setTimeout，也不要 cancel()
-  speechSynthesis.speak(u);
+  const times = Math.max(1, Number(settings.repeat) || 1);
+  let i = 0;
+  const run = () => {
+    audioPlayer = new Audio(url);
+    audioPlayer.playbackRate = settings.rate || 1.0;
+    audioPlayer.volume = 1.0;
+    audioPlayer.play().catch(err => {
+      console.warn('音频播放失败:', err);
+      if (err && err.name === 'NotAllowedError') toast('请先点击一下屏幕，然后再试听', 'err');
+    });
+    i++;
+    if (i < times && audioPlayer) {
+      audioPlayer.onended = () => {
+        audioTimer = setTimeout(run, 250);
+      };
+    }
+  };
+  run();
 }
 
 /* ================================================================
@@ -422,7 +477,7 @@ function fillNewGroupCat() {
   if (Array.from(sel.options).some(o => o.value === cur)) sel.value = cur;
 }
 
-/* ---------- 练习分组多选 ---------- */
+/* ---------- 练习分组多选（含独立错题本虚拟分组） ---------- */
 let startGroupSel = new Set();
 
 function renderStartGroupPicker() {
@@ -447,11 +502,26 @@ function renderStartGroupPicker() {
     return chip;
   };
 
+  // 1. 置顶虚拟分组：独立错题本
+  const wbWrap = document.createElement('div');
+  wbWrap.className = 'gp-cat';
+  const wbTitle = document.createElement('div');
+  wbTitle.className = 'gp-cat-title';
+  wbTitle.textContent = '独立本地错题本';
+  wbWrap.appendChild(wbTitle);
+  const wbRow = document.createElement('div');
+  wbRow.className = 'gp-cat-head';
+  wbRow.appendChild(makeChip('wrongbank', '🔥 错题本', wrongBank.length));
+  wbWrap.appendChild(wbRow);
+  box.appendChild(wbWrap);
+
+  // 2. 未分组
   const noneCount = words.filter(w => !w.groupId).length;
   if (noneCount || !categories.length) {
     box.appendChild(makeChip('__none__', '未分组', noneCount));
   }
 
+  // 3. 分类与分组
   categories.forEach(c => {
     const gs = groups.filter(g => g.cat === c.id).sort(byName);
     if (!gs.length) return;
@@ -500,17 +570,30 @@ function renderStartGroupPicker() {
 
 function currentStartPool() {
   if (startGroupSel.size === 0) return [];
-  return filterByGroupSelection(words, startGroupSel);
+  const fromMain = filterByGroupSelection(words, startGroupSel);
+  if (!startGroupSel.has('wrongbank')) return fromMain;
+
+  const merged = [];
+  const seen = new Set();
+  const pushUnique = (w) => {
+    const key = wrongKey(w);
+    if (seen.has(key)) return;
+    seen.add(key);
+    merged.push(w);
+  };
+  fromMain.forEach(pushUnique);
+  wrongBank.forEach(pushUnique);
+  return merged;
 }
 
 function updateStartPool() {
   const pool = currentStartPool();
   const el = $('#start-count');
   if (el) el.textContent = pool.length;
-  
+
   const btn = $('#btn-start');
   if (btn) btn.disabled = pool.length === 0;
-  
+
   const empty = $('#start-empty');
   if (empty) {
     empty.hidden = pool.length > 0;
@@ -526,7 +609,7 @@ function updateStartPool() {
     if (startGroupSel.size === 0) {
       hintEl.textContent = '未选择分组';
     } else {
-      hintEl.textContent = `已选择 ${startGroupSel.size} 个分组（含单元/分类）`;
+      hintEl.textContent = `已选择 ${startGroupSel.size} 个分组/来源`;
     }
   }
 }
@@ -534,6 +617,7 @@ function updateStartPool() {
 document.addEventListener('click', e => {
   if (e.target && e.target.id === 'btn-start-group-all') {
     startGroupSel.clear();
+    if (wrongBank.length) startGroupSel.add('wrongbank');
     if (words.some(w => !w.groupId)) startGroupSel.add('__none__');
     categories.forEach(c => {
       if (groups.some(g => g.cat === c.id)) startGroupSel.add('cat:' + c.id);
@@ -873,7 +957,7 @@ function updateSelBar() {
   $('#btn-sel-add').disabled = selected.size === 0;
   $('#btn-sel-remove').disabled = selected.size === 0;
 }
-function refreshAll() { pruneSelection(); renderGroupTree(); renderWordList(); renderStart(); updateSelBar(); }
+function refreshAll() { pruneSelection(); renderGroupTree(); renderWordList(); renderStart(); updateSelBar(); renderWrongBankViews(); }
 
 $('#btn-sel-all').addEventListener('click', () => { visibleWords().forEach(w => selected.add(w.id)); renderWordList(); updateSelBar(); });
 $('#btn-sel-invert').addEventListener('click', () => {
@@ -905,6 +989,7 @@ function showPracticeView(name) {
 
 function renderStart() {
   renderGroupSelects();
+  renderWrongBankViews();
   updateStartPool();
   const sd = $('#start-difficulty');
   if (sd) sd.value = settings.difficulty;
@@ -990,10 +1075,16 @@ function renderQuestion() {
       if (i === blankIdx) {
         const inp = document.createElement('input');
         inp.className = 'blank word-blank';
+        inp.autocapitalize = 'none';
+        inp.autocorrect = 'off';
         const cleanLen = tok.replace(/[^\w']/g, '').length;
         inp.style.width = Math.max(3, (cleanLen + 1) * 0.8) + 'em';
         inp.autocomplete = 'off'; inp.spellcheck = false;
-        inp.addEventListener('input', () => { inp.classList.remove('wrong', 'right'); });
+        inp.addEventListener('input', () => {
+          const lower = inp.value.toLowerCase();
+          if (inp.value !== lower) inp.value = lower;
+          inp.classList.remove('wrong', 'right');
+        });
         inp.addEventListener('keydown', e => {
           if (e.key === 'Enter') { e.preventDefault(); checkAnswer(); }
         });
@@ -1011,6 +1102,8 @@ function renderQuestion() {
   } else if (diff === 'none') {
     const inp = document.createElement('input');
     inp.className = 'whole-input';
+    inp.autocapitalize = 'none';
+    inp.autocorrect = 'off';
     inp.autocomplete = 'off'; inp.spellcheck = false;
     inp.placeholder = '输入单词';
     session.current = {
@@ -1020,7 +1113,11 @@ function renderQuestion() {
     inp.addEventListener('keydown', e => {
       if (e.key === 'Enter') { e.preventDefault(); checkAnswer(); }
     });
-    inp.addEventListener('input', () => { inp.classList.remove('wrong', 'right'); });
+    inp.addEventListener('input', () => {
+      const lower = inp.value.toLowerCase();
+      if (inp.value !== lower) inp.value = lower;
+      inp.classList.remove('wrong', 'right');
+    });
     area.appendChild(inp);
 
   } else {
@@ -1040,8 +1137,14 @@ function renderQuestion() {
     letters.forEach((ch, i) => {
       if (blankSet.has(i)) {
         const inp = document.createElement('input');
-        inp.className = 'blank'; inp.autocomplete = 'off'; inp.spellcheck = false;
+        inp.className = 'blank';
+        inp.autocapitalize = 'none';
+        inp.autocorrect = 'off';
+        inp.autocomplete = 'off'; inp.spellcheck = false;
         inp.addEventListener('input', () => {
+          let val = inp.value.toLowerCase();
+          if (val.length > 1) val = val.slice(-1);
+          if (inp.value !== val) inp.value = val;
           inp.classList.remove('wrong');
           if (inp.value.length >= 1) {
             const pos = session.current.inputs.indexOf(inp);
@@ -1122,6 +1225,7 @@ $('#btn-skip').addEventListener('click', () => {
   cur.done = true;
   session.wrong++;
   session.wrongWords.push(cur.word);
+  addToWrongBank(cur.word); // 跳过自动收纳进独立错题本
   $('#q-wrong').textContent = session.wrong;
   showResult(false);
 });
@@ -1130,6 +1234,7 @@ $('#btn-reveal').addEventListener('click', () => {
   const cur = session.current; if (!cur || cur.done) return;
   cur.done = true;
   session.wrong++; session.wrongWords.push(cur.word);
+  addToWrongBank(cur.word); // 看答案自动收纳进独立错题本
   $('#q-wrong').textContent = session.wrong;
   showResult(false);
 });
@@ -1244,7 +1349,7 @@ $('#set-voice').addEventListener('change', e => { settings.voiceName = e.target.
 $('#btn-test-speak').addEventListener('click', () => speak('hello'));
 
 /* ================================================================
- * GitHub 云同步（跨设备共享词库）
+ * GitHub 云同步（仅同步主词库，不触碰错题本）
  * ================================================================ */
 const GH_KEY = 'vw_gh_sync_v1';
 let ghCfg = Object.assign({ owner: '', repo: '', branch: 'main', token: '' }, loadJSON(GH_KEY, {}));
@@ -1495,14 +1600,12 @@ renderWordList();
 renderStart();
 syncSettingsUI();
 updateSelBar();
+renderWrongBankViews();
 initGh();
 
 document.addEventListener('keydown', e => {
   if (!$('#tab-practice').classList.contains('active')) return;
-  
-  // 如果焦点在输入框里，按回车不要去点下一题，而是让输入框自己处理
-  if (e.target.tagName === 'INPUT' && e.key === 'Enter') return; 
-
+  if (e.target.tagName === 'INPUT' && e.key === 'Enter') return;
   if ($('#view-result').classList.contains('active') && e.key === 'Enter') {
     e.preventDefault();
     $('#btn-next').click();
@@ -1515,9 +1618,8 @@ document.addEventListener('keydown', e => {
 (function initTheme() {
   const savedTheme = localStorage.getItem('vw_theme');
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  
   const currentTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-  
+
   if (currentTheme === 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark');
     $('#btn-theme-toggle').textContent = '☀️';
