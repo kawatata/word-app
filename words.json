@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "savedAt": "2026-12-13T01:39:21.941Z",
+  "savedAt": "2026-12-14T15:41:14.993Z",
   "categories": [
     {
       "id": "mxjz8a03c7ceu",
@@ -211,8 +211,8 @@
     },
     {
       "id": "mxjyoaaq6dxeu",
-      "word": "look",
-      "trans": "after 照顾",
+      "word": "look after",
+      "trans": "照顾",
       "phon": "",
       "groupId": "mxjyiv2juqb7k"
     },
