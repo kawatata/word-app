@@ -1738,6 +1738,19 @@ function renderQuestion() {
   const isPhrase = /\s/.test(w.word);
   const diff = session.difficulty;
 
+  const modeEl = $('#q-mode');
+  const keyhintEl = $('#q-keyhint');
+  if (isPhrase) {
+    modeEl.textContent = '看中文 · 补全短语';
+    keyhintEl.innerHTML = '输入后按 <kbd>Enter</kbd> 检查答案';
+  } else if (diff === 'none') {
+    modeEl.textContent = '看中文 · 拼写整词';
+    keyhintEl.innerHTML = '输入后按 <kbd>Enter</kbd> 检查答案';
+  } else {
+    modeEl.textContent = '看中文 · 补全字母';
+    keyhintEl.innerHTML = '填完所有空格会自动检查';
+  }
+
   if (isPhrase) {
     const tokens = w.word.split(/\s+/).filter(Boolean);
     const candidates = [];
@@ -1897,7 +1910,7 @@ function checkAnswer() {
     $('#feedback').className = 'msg center ok';
     $('#q-correct').textContent = session.correct;
     $('#q-wrong').textContent = session.wrong;
-    setTimeout(() => showResult(firstTry), 600);
+    setTimeout(() => showResult(firstTry, firstTry ? 'perfect' : 'corrected'), 600);
   } else {
     cur.attempts++;
     card.classList.add('wrong-flash');
@@ -1916,7 +1929,7 @@ $('#btn-skip').addEventListener('click', () => {
   session.wrongWords.push(cur.word);
   addToWrongBank(cur.word); // 跳过自动收纳进独立错题本
   $('#q-wrong').textContent = session.wrong;
-  showResult(false);
+  showResult(false, 'skipped');
 });
 
 $('#btn-reveal').addEventListener('click', () => {
@@ -1925,13 +1938,19 @@ $('#btn-reveal').addEventListener('click', () => {
   session.wrong++; session.wrongWords.push(cur.word);
   addToWrongBank(cur.word); // 看答案自动收纳进独立错题本
   $('#q-wrong').textContent = session.wrong;
-  showResult(false);
+  showResult(false, 'revealed');
 });
 
-function showResult(perfect) {
+function showResult(perfect, outcome = 'perfect') {
   const cur = session.current; const w = cur.word;
   const status = $('#result-status');
   const petTip = $('#result-pet-tip');
+  const resultCard = $('#result-card');
+  const corrected = outcome === 'corrected';
+  const correct = perfect || corrected;
+  resultCard.classList.remove('is-good', 'is-bad');
+  resultCard.classList.add(correct ? 'is-good' : 'is-bad');
+
   if (perfect) {
     status.textContent = '🎉 一次答对！';
     status.className = 'result-status good';
@@ -1940,7 +1959,7 @@ function showResult(perfect) {
       petTip.textContent = '宠物很开心❤️';
       petTip.className = 'pet-result-tip good';
     }
-  } else if (cur.done) {
+  } else if (corrected) {
     status.textContent = '✔ 答对了（有修改过）';
     status.className = 'result-status good';
     if (petTip) {
@@ -1985,16 +2004,66 @@ function showResult(perfect) {
   $('#result-phon').textContent = w.phon || '';
   $('#result-trans').textContent = w.trans;
   const isLast = session.index >= session.queue.length - 1;
-  $('#btn-next').textContent = isLast ? '完成 ✓' : '下一个 →';
+  const willLoop = isLast && session.loop && session.wrongWords.length > 0;
+  $('#btn-next').textContent = isLast ? (willLoop ? '继续巩固 →' : '完成 ✓') : '下一个 →';
   showPracticeView('result');
+  if (perfect) burstConfetti(18);
   if (settings.autoRead) speak(w.word);
 }
 
+/* ================================================================
+ * 轻量彩纸庆祝
+ * ================================================================ */
+const CONFETTI_COLORS = ['#3E5FE0', '#FF7A59', '#FFD166', '#1DB7A2', '#FF9FBE'];
+function burstConfetti(count = 18) {
+  const layer = $('#confetti-layer');
+  if (!layer) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (layer.childElementCount > 80) layer.innerHTML = '';
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement('i');
+    piece.className = 'confetti';
+    piece.style.left = (18 + Math.random() * 64) + 'vw';
+    piece.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+    piece.style.setProperty('--dx', (Math.random() * 240 - 120) + 'px');
+    piece.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+    piece.style.animationDelay = (Math.random() * 0.18) + 's';
+    piece.style.animationDuration = (1.15 + Math.random() * 0.7) + 's';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+    layer.appendChild(piece);
+    piece.addEventListener('animationend', () => piece.remove(), { once: true });
+  }
+}
+
 $('#btn-speak').addEventListener('click', () => { if (session && session.current) speak(session.current.word.word); });
+function uniqueWrongWords(list) {
+  const seen = new Set();
+  return list.filter(w => {
+    const key = wrongKey(w);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
 $('#btn-next').addEventListener('click', () => {
   session.index++;
-  if (session.index >= session.queue.length) showEnd();
-  else { showPracticeView('question'); renderQuestion(); }
+  if (session.index >= session.queue.length) {
+    if (session.loop && session.wrongWords.length) {
+      const retry = uniqueWrongWords(session.wrongWords);
+      toast(`还有 ${retry.length} 个词，再巩固一轮`, 'ok');
+      startPractice(retry, {
+        shuffle: true,
+        difficulty: session.difficulty,
+        label: '循环巩固',
+        loop: true
+      });
+      return;
+    }
+    showEnd();
+  } else {
+    showPracticeView('question');
+    renderQuestion();
+  }
 });
 $('#btn-quit').addEventListener('click', () => {
   if (confirm('退出本轮练习？进度不会保存。')) { session = null; showPracticeView('start'); renderStart(); }
@@ -2010,6 +2079,7 @@ function showEnd() {
   $('#end-total').textContent = total;
   $('#end-detail').textContent = `一次答对 ${session.correct} 个；本轮错词 ${session.wrongWords.length} 个；完成奖励 +5 积分`;
   celebrateEndPet();
+  if (session.correct === total) burstConfetti(34);
   const box = $('#end-wrong'); box.innerHTML = '';
   if (session.wrongWords.length) {
     const h = document.createElement('h3'); h.textContent = `本轮错词（${session.wrongWords.length} 个）`; box.appendChild(h);
